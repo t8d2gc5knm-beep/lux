@@ -1,0 +1,652 @@
+---
+import BaseLayout from "@/layouts/BaseLayout.astro";
+import { site } from "@/data/site";
+
+const botaniche = [
+  "Ginepro", "Coriandolo", "Cardamomo", "Lemongrass", "Galanga",
+  "Dragoncello", "Limone", "Arancia", "Zucca violina", "Salvia",
+  "Rosmarino", "Basilico esotico", "Camomilla", "Pepe nero",
+  "Finocchio", "Alga kombu", "Origano", "Timo", "Melissa",
+  "Ananas", "Mango", "Passion fruit", "Banana", "Yuzu",
+];
+---
+
+<BaseLayout
+  title="Crea il tuo Gin — LUX Gin Bar & Distillery"
+  description="Distilla il tuo London Dry Gin a Ferrara: 2 ore, fino a 8 persone, una bottiglia numerata con il tuo nome. €200 per 4 partecipanti."
+>
+
+  <!-- ① APERTURA TIPOGRAFICA -->
+  <section class="intro">
+    <div class="shell">
+      <div class="intro-kicker reveal">
+        <span class="label">Esperienza artigianale · Ferrara · dal 2018</span>
+      </div>
+      <h1 class="intro-title reveal">
+        <span class="line">Distilla</span>
+        <span class="line indent">il tuo</span>
+        <span class="line outline">Gin.</span>
+      </h1>
+      <div class="intro-foot reveal">
+        <p>
+          Una sera da distillatore. Scegli le botaniche, segui il processo,
+          porta a casa una bottiglia che porta il tuo nome.
+          <br />
+          <strong>Un'esperienza che non esiste da nessun'altra parte.</strong>
+        </p>
+        <a class="scroll-down" href="#numeri" aria-label="Scorri giù">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+            <path d="M12 5v14M5 12l7 7 7-7"/>
+          </svg>
+        </a>
+      </div>
+    </div>
+    <!-- linea verticale decorativa -->
+    <div class="intro-line" aria-hidden="true"></div>
+  </section>
+
+  <!-- ② NUMERI CHIAVE — strip orizzontale -->
+  <div class="numeri" id="numeri">
+    <div class="numero-item reveal">
+      <span class="n-val">€200</span>
+      <span class="n-label">per 4 persone</span>
+    </div>
+    <div class="sep" aria-hidden="true"></div>
+    <div class="numero-item reveal">
+      <span class="n-val">2h</span>
+      <span class="n-label">di distillazione</span>
+    </div>
+    <div class="sep" aria-hidden="true"></div>
+    <div class="numero-item reveal">
+      <span class="n-val">8</span>
+      <span class="n-label">persone max</span>
+    </div>
+    <div class="sep" aria-hidden="true"></div>
+    <div class="numero-item reveal">
+      <span class="n-val">50</span>
+      <span class="n-label">bottiglie per batch</span>
+    </div>
+  </div>
+
+  <!-- ③ COSA INCLUDE — 2 colonne -->
+  <section class="include shell">
+    <div class="include-text reveal">
+      <span class="label">Cosa include</span>
+      <h2>Tutto il necessario<br />per una serata unica</h2>
+      <p>
+        L'esperienza si svolge in esclusiva all'interno del LUX.
+        Niente spettatori: voi dietro al bancone, noi al vostro fianco.
+      </p>
+      <div class="include-slots">
+        <div class="slot">
+          <span class="slot-time">18:30 – 20:30</span>
+          <span class="slot-tag label">Slot serale</span>
+        </div>
+        <div class="slot">
+          <span class="slot-time">21:00 – 23:00</span>
+          <span class="slot-tag label">Slot notturno</span>
+        </div>
+      </div>
+    </div>
+    <ul class="include-list reveal">
+      {[
+        ["Uso esclusivo del LUX", "Solo voi, nessun altro cliente"],
+        ["Tutto il materiale", "Alambicco, attrezzatura, botaniche"],
+        ["Gin Tonic LUX", "Uno per persona all'arrivo"],
+        ["Aperitivo", "Stuzzichini selezionati"],
+        ["La vostra bottiglia", "Numerata, etichettata, da portare a casa"],
+        ["Bottiglia extra", "+€50 cadauna, prenotabile in anticipo"],
+        ["Partecipanti extra", "+€25 a persona oltre i 4 (max 8)"],
+      ].map(([titolo, nota]) => (
+        <li class="include-item">
+          <span class="include-check" aria-hidden="true">✦</span>
+          <div>
+            <strong>{titolo}</strong>
+            <span>{nota}</span>
+          </div>
+        </li>
+      ))}
+    </ul>
+  </section>
+
+  <!-- ④ BOTANICHE — griglia alfabetica -->
+  <section class="botaniche">
+    <div class="shell botaniche-inner">
+      <div class="botaniche-head reveal">
+        <span class="label">Le tue materie prime</span>
+        <h2>Scegli le<br /><span class="outline-text">botaniche</span></h2>
+        <p>Ogni partecipante contribuisce alla selezione. Voi decidete il profilo aromatico: fresco, speziato, agrumato, esotico — o tutto insieme.</p>
+      </div>
+      <div class="botaniche-grid reveal">
+        {botaniche.map(b => (
+          <span class="botanica">{b}</span>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- ⑤ PROCESSO — timeline orizzontale -->
+  <section class="processo shell">
+    <span class="label reveal">Come si svolge</span>
+    <div class="timeline">
+      {[
+        { step: "01", head: "Accoglienza", body: "Gin tonic di benvenuto. Michele vi racconta la storia del LUX e delle botaniche." },
+        { step: "02", head: "Selezione", body: "Scegliete le botaniche e costruite la vostra ricetta bilanciando profumi e intensità." },
+        { step: "03", head: "Distillazione", body: "Accendete l'alambicco. Seguire il gocciolamento lento del vostro gin è qualcosa di unico." },
+        { step: "04", head: "Imbottigliamento", body: "Filtrate, imbottigliate, etichettate. La bottiglia numerata è vostra — per sempre." },
+      ].map(s => (
+        <div class="tl-item reveal">
+          <span class="tl-step label">{s.step}</span>
+          <div class="tl-bar" aria-hidden="true"><div class="tl-dot"></div></div>
+          <h3 class="tl-head">{s.head}</h3>
+          <p class="tl-body">{s.body}</p>
+        </div>
+      ))}
+    </div>
+  </section>
+
+  <!-- ⑥ PRENOTA — info + form -->
+  <section class="prenota" id="prenota">
+    <div class="shell prenota-inner">
+
+      <!-- COLONNA SINISTRA: info -->
+      <div class="prenota-info reveal">
+        <h2>LUX Gin Bar<br />&amp; Distillery</h2>
+
+        <div class="info-group">
+          <span class="label green">Sede</span>
+          <address>
+            {site.nap.address}<br />
+            {site.nap.city}<br />
+            <a href={site.nap.mapUrl} target="_blank" rel="noopener noreferrer">Apri su Google Maps →</a>
+          </address>
+        </div>
+
+        <div class="info-group">
+          <span class="label green">WhatsApp</span>
+          <a href={site.social.whatsapp} target="_blank" rel="noopener noreferrer">{site.nap.phone}</a>
+        </div>
+
+        <div class="info-group">
+          <span class="label green">Email</span>
+          <a href={`mailto:${site.nap.email}`}>{site.nap.email}</a>
+        </div>
+
+        <div class="info-group">
+          <span class="label green">Slot disponibili</span>
+          <span>18:30 – 20:30 &nbsp;·&nbsp; Slot serale</span>
+          <span>21:00 – 23:00 &nbsp;·&nbsp; Slot notturno</span>
+        </div>
+
+        <div class="info-note">
+          Rispondiamo entro poche ore. Per prenotazioni di gruppo o date speciali scrivici direttamente su WhatsApp.
+        </div>
+      </div>
+
+      <!-- COLONNA DESTRA: form -->
+      <div class="prenota-form-wrap reveal">
+        <h3>Invia una richiesta</h3>
+        <!-- action: sostituisci con il tuo endpoint Formspree / Netlify Forms -->
+        <form
+          class="prenota-form"
+          action={`mailto:${site.nap.email}`}
+          method="POST"
+          enctype="text/plain"
+          novalidate
+        >
+          <div class="form-row">
+            <div class="form-field">
+              <label for="f-nome">Nome <span aria-hidden="true">*</span></label>
+              <input id="f-nome" name="nome" type="text" required placeholder=" " autocomplete="given-name"/>
+            </div>
+            <div class="form-field">
+              <label for="f-cognome">Cognome <span aria-hidden="true">*</span></label>
+              <input id="f-cognome" name="cognome" type="text" required placeholder=" " autocomplete="family-name"/>
+            </div>
+          </div>
+          <div class="form-row">
+            <div class="form-field">
+              <label for="f-email">Email <span aria-hidden="true">*</span></label>
+              <input id="f-email" name="email" type="email" required placeholder=" " autocomplete="email"/>
+            </div>
+            <div class="form-field">
+              <label for="f-tel">Telefono <span aria-hidden="true">*</span></label>
+              <input id="f-tel" name="telefono" type="tel" required placeholder=" " autocomplete="tel"/>
+            </div>
+          </div>
+          <div class="form-row">
+            <div class="form-field">
+              <label for="f-data">Data preferita <span aria-hidden="true">*</span></label>
+              <input id="f-data" name="data" type="date" required/>
+            </div>
+            <div class="form-field">
+              <label for="f-persone">Numero di persone <span aria-hidden="true">*</span></label>
+              <select id="f-persone" name="persone" required>
+                <option value="" disabled selected>Seleziona</option>
+                {[2,3,4,5,6,7,8].map(n => <option value={n}>{n} persone{n === 4 ? " (base)" : n > 4 ? " (+€" + (n-4)*25 + ")" : ""}</option>)}
+              </select>
+            </div>
+          </div>
+          <div class="form-field">
+            <label for="f-slot">Slot orario preferito</label>
+            <select id="f-slot" name="slot">
+              <option value="" disabled selected>Seleziona</option>
+              <option value="sera">18:30 – 20:30 · Slot serale</option>
+              <option value="notte">21:00 – 23:00 · Slot notturno</option>
+            </select>
+          </div>
+          <div class="form-field">
+            <label for="f-note">Note o richieste particolari</label>
+            <textarea id="f-note" name="note" rows="4" placeholder="Compleanni, intolleranze, bottiglie extra…"></textarea>
+          </div>
+          <button type="submit" class="form-submit">Invia richiesta →</button>
+        </form>
+      </div>
+
+    </div>
+  </section>
+
+</BaseLayout>
+
+<style>
+  /* ── INTRO ── */
+  .intro {
+    min-height: 100vh;
+    display: flex;
+    align-items: flex-end;
+    position: relative;
+    padding-bottom: clamp(60px, 10vh, 100px);
+    border-bottom: 1px solid var(--line);
+    overflow: hidden;
+  }
+  .intro-line {
+    position: absolute;
+    top: 0;
+    right: clamp(20px, 10vw, 120px);
+    width: 1px;
+    height: 100%;
+    background: var(--line);
+  }
+  .intro-kicker {
+    margin-bottom: clamp(40px, 8vh, 80px);
+    padding-top: clamp(120px, 18vh, 160px);
+  }
+  .intro-title {
+    display: flex;
+    flex-direction: column;
+    font-size: clamp(72px, 14vw, 220px);
+    font-weight: 600;
+    text-transform: uppercase;
+    line-height: 0.9;
+    letter-spacing: -0.04em;
+    margin-bottom: clamp(40px, 7vh, 80px);
+  }
+  .intro-title .indent { padding-left: clamp(40px, 8vw, 160px); }
+  .intro-title .outline {
+    color: transparent;
+    -webkit-text-stroke: 1.5px rgba(255,255,255,0.22);
+  }
+  .intro-foot {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 32px;
+  }
+  .intro-foot p {
+    max-width: 440px;
+    font-size: clamp(15px, 1.4vw, 18px);
+    color: var(--faint);
+    line-height: 1.6;
+  }
+  .intro-foot strong { color: #fff; font-weight: 500; }
+  .scroll-down {
+    color: var(--green);
+    flex-shrink: 0;
+    animation: bobbing 2s ease-in-out infinite;
+  }
+  @keyframes lux-bobbing {
+    0%, 100% { transform: translateY(0); }
+    50%       { transform: translateY(8px); }
+  }
+  .scroll-down { animation: lux-bobbing 2s ease-in-out infinite; }
+
+  /* ── NUMERI ── */
+  .numeri {
+    display: grid;
+    grid-template-columns: 1fr auto 1fr auto 1fr auto 1fr;
+    align-items: center;
+    border-bottom: 1px solid var(--line);
+  }
+  .numero-item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+    padding: clamp(32px, 5vw, 60px) clamp(16px, 3vw, 40px);
+    text-align: center;
+  }
+  .n-val {
+    font-family: var(--font-display);
+    font-size: clamp(40px, 7vw, 96px);
+    font-weight: 700;
+    letter-spacing: -0.04em;
+    line-height: 1;
+    color: var(--green);
+  }
+  .n-label {
+    font-size: 11px;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+  .sep {
+    width: 1px;
+    height: 60px;
+    background: var(--line);
+    flex-shrink: 0;
+  }
+
+  /* ── INCLUDE ── */
+  .include {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: clamp(40px, 6vw, 100px);
+    align-items: start;
+    padding-block: var(--section-y);
+    border-bottom: 1px solid var(--line);
+  }
+  .include-text .label { display: block; margin-bottom: 16px; }
+  .include-text h2 {
+    font-size: var(--fs-h2);
+    text-transform: uppercase;
+    margin-bottom: 20px;
+  }
+  .include-text p {
+    font-size: clamp(15px, 1.3vw, 17px);
+    color: var(--muted);
+    line-height: 1.7;
+    margin-bottom: 32px;
+  }
+  .include-slots { display: flex; flex-direction: column; gap: 12px; }
+  .slot {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 14px 18px;
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+  }
+  .slot-time {
+    font-family: var(--font-display);
+    font-size: 20px;
+    font-weight: 600;
+    letter-spacing: -0.02em;
+  }
+  .slot-tag { color: var(--green); }
+
+  .include-list {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+    padding-top: 4px;
+  }
+  .include-item {
+    display: flex;
+    gap: 16px;
+    align-items: flex-start;
+    padding: 18px 0;
+    border-top: 1px solid var(--line);
+  }
+  .include-check {
+    color: var(--green);
+    font-size: 10px;
+    padding-top: 4px;
+    flex-shrink: 0;
+  }
+  .include-item strong {
+    display: block;
+    font-size: 15px;
+    font-weight: 600;
+    margin-bottom: 2px;
+  }
+  .include-item span {
+    font-size: 13px;
+    color: var(--muted);
+  }
+
+  /* ── BOTANICHE ── */
+  .botaniche {
+    background: var(--bg-2);
+    padding-block: var(--section-y);
+    border-bottom: 1px solid var(--line);
+  }
+  .botaniche-inner {
+    display: grid;
+    grid-template-columns: 1fr 2fr;
+    gap: clamp(40px, 6vw, 100px);
+    align-items: start;
+  }
+  .botaniche-head .label { display: block; margin-bottom: 16px; }
+  .botaniche-head h2 {
+    font-size: var(--fs-h2);
+    text-transform: uppercase;
+    margin-bottom: 20px;
+  }
+  .outline-text {
+    color: transparent;
+    -webkit-text-stroke: 1.5px rgba(255,255,255,0.25);
+  }
+  .botaniche-head p {
+    font-size: clamp(14px, 1.2vw, 16px);
+    color: var(--muted);
+    line-height: 1.7;
+  }
+  .botaniche-grid {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    align-content: flex-start;
+  }
+  .botanica {
+    border: 1px solid var(--line-2);
+    border-radius: 9999px;
+    padding: 8px 18px;
+    font-size: 13px;
+    letter-spacing: 0.06em;
+    color: var(--faint);
+    transition: border-color 0.3s, color 0.3s, background 0.3s;
+    cursor: default;
+  }
+  .botanica:hover {
+    border-color: var(--green);
+    color: var(--green);
+    background: rgba(61,128,64,0.08);
+  }
+
+  /* ── PROCESSO (TIMELINE) ── */
+  .processo {
+    padding-block: var(--section-y);
+    border-bottom: 1px solid var(--line);
+  }
+  .processo > .label { display: block; margin-bottom: 40px; }
+  .timeline {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 0;
+  }
+  .tl-item {
+    padding: 0 clamp(16px, 3vw, 40px) clamp(24px, 4vw, 48px) 0;
+    border-right: 1px solid var(--line);
+    padding-left: clamp(16px, 2vw, 28px);
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+  .tl-item:last-child { border-right: none; }
+  .tl-step { color: var(--green); }
+  .tl-bar {
+    width: 100%;
+    height: 1px;
+    background: var(--line);
+    position: relative;
+    margin-block: 4px;
+  }
+  .tl-dot {
+    width: 8px;
+    height: 8px;
+    background: var(--green);
+    border-radius: 50%;
+    position: absolute;
+    top: -4px;
+    left: 0;
+  }
+  .tl-head {
+    font-size: clamp(18px, 2vw, 24px);
+    text-transform: uppercase;
+    font-weight: 600;
+    letter-spacing: -0.02em;
+  }
+  .tl-body {
+    font-size: 14px;
+    color: var(--muted);
+    line-height: 1.65;
+  }
+
+  /* ── PRENOTA ── */
+  .prenota {
+    border-top: 1px solid var(--line);
+  }
+  .prenota-inner {
+    display: grid;
+    grid-template-columns: 1fr 1.4fr;
+    gap: clamp(48px, 8vw, 120px);
+    align-items: start;
+    padding-block: var(--section-y);
+  }
+
+  /* Info sinistra */
+  .prenota-info h2 {
+    font-size: clamp(28px, 3.5vw, 46px);
+    text-transform: uppercase;
+    letter-spacing: -0.03em;
+    margin-bottom: clamp(32px, 4vw, 56px);
+    line-height: 1.05;
+  }
+  .info-group {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    padding-block: 20px;
+    border-top: 1px solid var(--line);
+  }
+  .info-group .label { margin-bottom: 4px; }
+  .info-group address { font-style: normal; line-height: 1.8; font-size: 15px; color: var(--faint); }
+  .info-group address a,
+  .info-group > a { color: var(--fg); font-size: 15px; transition: color .2s; }
+  .info-group > a:hover,
+  .info-group address a:hover { color: var(--green); }
+  .info-group span { font-size: 14px; color: var(--faint); line-height: 1.7; }
+  .info-note {
+    margin-top: 28px;
+    font-size: 13px;
+    color: var(--muted);
+    line-height: 1.7;
+    padding-top: 20px;
+    border-top: 1px solid var(--line);
+  }
+
+  /* Form destra */
+  .prenota-form-wrap h3 {
+    font-size: clamp(20px, 2.2vw, 28px);
+    text-transform: uppercase;
+    letter-spacing: -0.02em;
+    margin-bottom: 32px;
+  }
+  .prenota-form {
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+  }
+  .form-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+  }
+  .form-field {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+  .form-field label {
+    font-size: 11px;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--muted);
+    font-weight: 500;
+  }
+  .form-field label span { color: var(--green); }
+  .form-field input,
+  .form-field select,
+  .form-field textarea {
+    background: rgba(255,255,255,0.04);
+    border: 1px solid var(--line-2);
+    border-radius: 3px;
+    color: var(--fg);
+    font-family: var(--font-body);
+    font-size: 14px;
+    padding: 13px 16px;
+    outline: none;
+    transition: border-color .25s, background .25s;
+    width: 100%;
+    appearance: none;
+  }
+  .form-field input[type="date"] { color-scheme: dark; }
+  .form-field select { cursor: pointer; }
+  .form-field input:focus,
+  .form-field select:focus,
+  .form-field textarea:focus {
+    border-color: var(--green);
+    background: rgba(61,128,64,0.06);
+  }
+  .form-field textarea { resize: vertical; min-height: 110px; line-height: 1.6; }
+  .form-submit {
+    margin-top: 8px;
+    background: var(--green);
+    border: none;
+    color: #071a12;
+    font-family: var(--font-display);
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    padding: 16px 32px;
+    cursor: pointer;
+    border-radius: 3px;
+    align-self: flex-start;
+    transition: background .25s, transform .25s;
+  }
+  .form-submit:hover {
+    background: var(--green-bright);
+    transform: translateY(-2px);
+  }
+
+  /* RESPONSIVE */
+  @media (max-width: 900px) {
+    .intro-title { font-size: clamp(52px, 14vw, 120px); }
+    .numeri { grid-template-columns: 1fr 1fr; }
+    .sep:nth-child(4) { display: none; }
+    .include { grid-template-columns: 1fr; }
+    .botaniche-inner { grid-template-columns: 1fr; }
+    .timeline { grid-template-columns: 1fr 1fr; row-gap: 32px; }
+    .tl-item:nth-child(2) { border-right: none; }
+    .prenota-inner { grid-template-columns: 1fr; }
+    .form-row { grid-template-columns: 1fr; }
+  }
+  @media (max-width: 560px) {
+    .numeri { grid-template-columns: 1fr 1fr; }
+    .sep { display: none; }
+    .timeline { grid-template-columns: 1fr; }
+    .tl-item { border-right: none; border-bottom: 1px solid var(--line); padding-bottom: 24px; }
+  }
+</style>

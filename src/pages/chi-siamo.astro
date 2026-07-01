@@ -1,0 +1,221 @@
+---
+import BaseLayout from "@/layouts/BaseLayout.astro";
+import Footer from "@/components/layout/Footer.astro";
+import { site } from "@/data/site";
+---
+
+<BaseLayout
+  title="Chi siamo — LUX Gin Bar & Distillery"
+  description="Conosci il team dietro LUX Gin Bar & Distillery di Ferrara. Saengwichien Patimai, fondatore e Master Distiller, e la storia di una microdistilleria artigianale nata nel 2018."
+>
+  <main class="chi-siamo-page">
+    <div class="shell">
+
+      <!-- INTRO -->
+      <header class="cs-header reveal">
+        <span class="label green">Chi siamo</span>
+        <h1>Le persone dietro<br />ogni bottiglia</h1>
+        <p class="cs-lead">
+          LUX nasce a Ferrara nel 2018 con un'idea precisa: produrre gin artigianale
+          in piccoli batch numerati, dove ogni bottiglia è unica e ogni ricetta racconta una storia.
+        </p>
+      </header>
+
+      <!-- STORIA -->
+      <section class="cs-story reveal" aria-label="La nostra storia">
+        <div class="cs-story-index"><span class="n">01</span></div>
+        <div class="cs-story-body">
+          <h2>La storia</h2>
+          <p>
+            Tutto comincia con un alambicco costruito a mano, una passione per le botaniche e la
+            convinzione che il gin vero non abbia scorciatoie. <strong>Nessun aroma artificiale.
+            Nessuna produzione di massa.</strong> Solo distillazione lenta, bassa temperatura e
+            50 bottiglie numerate per lotto.
+          </p>
+          <p>
+            Nel tempo, LUX è diventato anche un luogo: un bar dove sedersi, assaggiare, imparare.
+            E dove — se vuoi — puoi creare il tuo gin, scegliere le tue botaniche e portare a casa
+            una bottiglia che porta il tuo nome.
+          </p>
+        </div>
+      </section>
+
+      <!-- TEAM -->
+      <section class="cs-team" aria-label="Il team">
+        <div class="team-label-row reveal">
+          <span class="label">Il team</span>
+        </div>
+        <div class="team-cards reveal">
+          <div class="team-card">
+            <div class="team-avatar" aria-hidden="true">SP</div>
+            <div class="team-info">
+              <div class="team-name">Saengwichien Patimai</div>
+              <div class="team-role">Fondatore &amp; Master Distiller</div>
+              <p class="team-bio">
+                Titolare e distillatore principale. Guida ogni fase della produzione,
+                dalla selezione delle botaniche all'etichettatura manuale di ogni bottiglia.
+                Ha fondato LUX con l'obiettivo di portare a Ferrara un gin artigianale di
+                carattere — legato al territorio ma aperto al mondo.
+              </p>
+            </div>
+          </div>
+          <div class="team-card team-card--placeholder">
+            <div class="team-avatar team-avatar--empty" aria-hidden="true">+</div>
+            <div class="team-info">
+              <div class="team-name" style="opacity:0.35;font-style:italic">— Da completare —</div>
+              <div class="team-role" style="opacity:0.25">Socio / collaboratore</div>
+              <p class="team-bio" style="opacity:0.25">
+                Aggiungi qui il nome e il ruolo del secondo membro del team.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- VALORI -->
+      <section class="cs-values reveal" aria-label="I nostri valori">
+        <div class="cs-story-index"><span class="n">02</span></div>
+        <div class="cs-story-body">
+          <h2>Il nostro approccio</h2>
+          <p>
+            Un alambicco costruito a mano, botaniche selezionate, distillazione lenta a bassa
+            temperatura. Le botaniche entrano per infusione in corrente di vapore o in
+            distillazione diretta — <strong>mai aromi aggiunti dopo</strong>.
+            Ogni batch si ferma a 50 bottiglie numerate, perché la qualità non scala.
+          </p>
+          <a class="explore" href="/esperienza">Prenota un'esperienza <span class="arw">→</span></a>
+        </div>
+      </section>
+
+    </div>
+  </main>
+
+  <Footer />
+</BaseLayout>
+
+<style>
+  .chi-siamo-page {
+    padding-top: clamp(120px, 15vw, 180px);
+    padding-bottom: clamp(64px, 10vw, 128px);
+  }
+
+  /* HEADER */
+  .cs-header {
+    margin-bottom: clamp(64px, 10vw, 120px);
+    border-bottom: 1px solid var(--line);
+    padding-bottom: clamp(48px, 7vw, 80px);
+  }
+  .cs-header .label { display: block; margin-bottom: 20px; }
+  .cs-header h1 {
+    font-size: clamp(40px, 7vw, 96px);
+    text-transform: uppercase;
+    letter-spacing: -0.03em;
+    line-height: 1;
+    margin-bottom: 28px;
+  }
+  .cs-lead {
+    font-size: clamp(17px, 1.8vw, 22px);
+    font-weight: 300;
+    color: var(--faint);
+    line-height: 1.6;
+    max-width: 60ch;
+  }
+
+  /* STORIA / VALORI ROWS */
+  .cs-story,
+  .cs-values {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 30px;
+    padding-block: clamp(40px, 6vw, 72px);
+    border-top: 1px solid var(--line);
+  }
+  @media (min-width: 900px) {
+    .cs-story,
+    .cs-values {
+      grid-template-columns: 3fr 9fr;
+      gap: clamp(48px, 7vw, 110px);
+    }
+  }
+  .cs-story-index {
+    font-family: var(--font-display);
+    font-weight: 600;
+    font-size: clamp(40px, 7vw, 90px);
+    line-height: 0.85;
+    color: transparent;
+    -webkit-text-stroke: 1.3px var(--line-2);
+  }
+  .cs-story-index .n { color: var(--green); -webkit-text-stroke: 0; }
+  .cs-story-body h2 {
+    font-size: clamp(24px, 3vw, 40px);
+    text-transform: uppercase;
+    margin-bottom: 22px;
+  }
+  .cs-story-body p {
+    font-size: var(--fs-body);
+    font-weight: 300;
+    color: var(--faint);
+    line-height: 1.75;
+    max-width: 62ch;
+    margin-bottom: 18px;
+  }
+  .cs-story-body p strong { color: #fff; font-weight: 500; }
+
+  /* TEAM */
+  .cs-team {
+    padding-block: clamp(48px, 8vw, 96px);
+    border-top: 1px solid var(--line);
+  }
+  .team-label-row { margin-bottom: 32px; }
+  .team-cards {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 20px;
+  }
+  @media (min-width: 640px) {
+    .team-cards { grid-template-columns: 1fr 1fr; }
+  }
+  .team-card {
+    display: grid;
+    grid-template-columns: 60px 1fr;
+    gap: 20px;
+    padding: 28px;
+    border: 1px solid var(--line-2);
+    border-radius: 4px;
+    background: var(--bg-2);
+    transition: border-color 0.3s;
+  }
+  .team-card:hover { border-color: var(--green); }
+  .team-card--placeholder { border-style: dashed; opacity: 0.7; }
+  .team-avatar {
+    width: 60px; height: 60px;
+    border-radius: 50%;
+    background: var(--green-deep);
+    border: 1px solid var(--green);
+    display: flex; align-items: center; justify-content: center;
+    font-family: var(--font-display);
+    font-size: 14px; font-weight: 700;
+    color: var(--green);
+    letter-spacing: 0.05em;
+    flex-shrink: 0;
+  }
+  .team-avatar--empty {
+    background: transparent;
+    border-color: var(--line-2);
+    color: var(--muted);
+    font-size: 22px; font-weight: 300;
+  }
+  .team-name {
+    font-family: var(--font-display);
+    font-size: 16px; font-weight: 600;
+    letter-spacing: -0.01em;
+    margin-bottom: 4px;
+  }
+  .team-role {
+    font-size: 10px; letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--green);
+    margin-bottom: 12px;
+  }
+  .team-bio { font-size: 14px; color: var(--muted); line-height: 1.65; font-weight: 300; }
+</style>

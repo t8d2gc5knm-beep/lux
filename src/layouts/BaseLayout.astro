@@ -1,0 +1,88 @@
+---
+import type { SeoProps } from "@/lib/seo";
+import { buildSeo } from "@/lib/seo";
+import { site } from "@/data/site";
+import "@/styles/global.css";
+import "@fontsource-variable/inter";
+import MixBlendNav from "@/components/layout/MixBlendNav.astro";
+
+interface Props extends SeoProps {}
+
+const seo = buildSeo(Astro.props);
+---
+
+<!doctype html>
+<html lang="it">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content={seo.description} />
+    {seo.noindex && <meta name="robots" content="noindex" />}
+    <title>{seo.title}</title>
+
+    <!-- Clash Display — Fontshare CDN (dev). In produzione: scarica woff2 e self-host -->
+    <link rel="preconnect" href="https://api.fontshare.com" crossorigin />
+    <link href="https://api.fontshare.com/v2/css?f[]=clash-display@500,600,700&display=swap" rel="stylesheet" />
+
+    <!-- OG -->
+    <meta property="og:title" content={seo.title} />
+    <meta property="og:description" content={seo.description} />
+    <meta property="og:image" content={seo.ogImage} />
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="it_IT" />
+    <meta name="twitter:card" content="summary_large_image" />
+
+    <!-- JSON-LD LocalBusiness -->
+    <script type="application/ld+json" set:html={JSON.stringify({
+      "@context": "https://schema.org",
+      "@type": ["LocalBusiness", "Distillery"],
+      "name": site.name,
+      "description": site.description,
+      "url": site.url,
+      "telephone": site.nap.phone,
+      "email": site.nap.email,
+      "address": {
+        "@type": "PostalAddress",
+        "streetAddress": site.nap.address,
+        "addressLocality": "Ferrara",
+        "postalCode": "44121",
+        "addressCountry": "IT"
+      },
+      "sameAs": [site.social.instagram]
+    })} />
+
+    <meta name="generator" content={Astro.generator} />
+  </head>
+  <body>
+    <!-- Film grain -->
+    <div class="grain" aria-hidden="true"></div>
+
+    <MixBlendNav />
+    <slot />
+
+    <script>
+      import { initReveal, initParallax, prefersReducedMotion } from "@/lib/motion";
+
+      async function boot() {
+        if (!prefersReducedMotion) {
+          const [{ default: Lenis }, { gsap }, { ScrollTrigger }] = await Promise.all([
+            import("lenis"),
+            import("gsap"),
+            import("gsap/ScrollTrigger"),
+          ]);
+          gsap.registerPlugin(ScrollTrigger);
+          const lenis = new Lenis();
+          lenis.on("scroll", ScrollTrigger.update);
+          gsap.ticker.add((time) => lenis.raf(time * 1000));
+          gsap.ticker.lagSmoothing(0);
+        }
+        initReveal();
+        initParallax();
+      }
+
+      document.readyState === "loading"
+        ? document.addEventListener("DOMContentLoaded", boot)
+        : boot();
+    </script>
+  </body>
+</html>

@@ -1,0 +1,132 @@
+---
+---
+<div id="intro-overlay">
+  <div id="intro-content">
+    <div id="intro-line"></div>
+    <div id="intro-lux">LUX<sup>°</sup></div>
+    <div id="intro-sub">GIN BAR &amp; DISTILLERY · FERRARA</div>
+    <div id="intro-line2"></div>
+  </div>
+  <button id="intro-skip">SALTA</button>
+</div>
+
+<style>
+  #intro-overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 9999;
+    background: #050505;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    transition: opacity 1s ease;
+  }
+  #intro-overlay.out { opacity: 0; pointer-events: none; }
+
+  #intro-content {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 18px;
+    opacity: 0;
+  }
+
+  #intro-lux {
+    font-family: 'Clash Display', 'Arial Black', sans-serif;
+    font-size: clamp(72px, 14vw, 160px);
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    color: #fff;
+    line-height: 1;
+    position: relative;
+  }
+  #intro-lux sup {
+    font-size: 0.18em;
+    letter-spacing: 0.1em;
+    vertical-align: super;
+    color: var(--green, #72b89c);
+    opacity: 0.8;
+  }
+
+  #intro-sub {
+    font-family: 'Clash Display', Arial, sans-serif;
+    font-size: clamp(9px, 1.1vw, 12px);
+    letter-spacing: 0.28em;
+    text-transform: uppercase;
+    color: rgba(255,255,255,0.38);
+    font-weight: 400;
+  }
+
+  #intro-line, #intro-line2 {
+    width: 0;
+    height: 1px;
+    background: linear-gradient(to right, transparent, rgba(114,184,156,0.5), transparent);
+  }
+
+  #intro-skip {
+    position: absolute;
+    top: 22px; right: 26px;
+    background: transparent;
+    border: 1px solid rgba(255,255,255,0.18);
+    color: rgba(255,255,255,0.38);
+    font-family: 'Clash Display', Arial, sans-serif;
+    font-size: 9px; letter-spacing: 3px;
+    text-transform: uppercase;
+    padding: 7px 16px; cursor: pointer;
+    transition: color .2s, border-color .2s;
+    opacity: 0;
+  }
+  #intro-skip.visible { opacity: 1; }
+  #intro-skip:hover { color:#fff; border-color:rgba(255,255,255,0.5); }
+</style>
+
+<script>
+(async () => {
+  if (sessionStorage.getItem('lux-seen')) {
+    document.getElementById('intro-overlay').remove();
+    return;
+  }
+
+  const { gsap } = await import('gsap');
+  const overlay  = document.getElementById('intro-overlay');
+  const content  = document.getElementById('intro-content');
+  const skipBtn  = document.getElementById('intro-skip');
+
+  function dismiss() {
+    sessionStorage.setItem('lux-seen', '1');
+    overlay.classList.add('out');
+    setTimeout(() => overlay.remove(), 1050);
+  }
+  skipBtn.addEventListener('click', dismiss);
+
+  const tl = gsap.timeline();
+
+  // Linee si espandono
+  tl.to(['#intro-line', '#intro-line2'], {
+      width: 'min(320px, 55vw)',
+      duration: 0.9,
+      ease: 'power2.out',
+      stagger: 0.15
+    }, 0.3)
+
+  // Contenitore appare
+  .to(content, { opacity: 1, duration: 0.01 }, 0.3)
+
+  // LUX entra dal basso con fade
+  .fromTo('#intro-lux',
+    { opacity: 0, y: 28, filter: 'blur(8px)' },
+    { opacity: 1, y: 0, filter: 'blur(0px)', duration: 1.1, ease: 'power3.out' }, 0.5)
+
+  // Sottotitolo appare
+  .fromTo('#intro-sub',
+    { opacity: 0, letterSpacing: '0.5em' },
+    { opacity: 1, letterSpacing: '0.28em', duration: 1.0, ease: 'power2.out' }, 1.1)
+
+  // Tasto salta
+  .call(() => skipBtn.classList.add('visible'), [], 1.0)
+
+  // Auto-dismiss
+  .call(() => dismiss(), [], 3.8);
+})();
+</script>

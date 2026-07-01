@@ -1,0 +1,194 @@
+---
+import { site } from "@/data/site";
+
+const bgImg = "/images/bar-2.jpg";
+---
+
+<header class="hero">
+  <!-- Sfondo full-bleed -->
+  <div class="hero-bg" aria-hidden="true">
+    <img
+      src={bgImg}
+      alt=""
+      loading="eager"
+      fetchpriority="high"
+      onerror="this.parentElement.style.background='#0a1a12'"
+    />
+    <!-- Gradiente di sfumatura multi-livello -->
+    <div class="hero-overlay"></div>
+  </div>
+
+  <!-- Light leaks sopra l'immagine -->
+  <div class="leak lime" aria-hidden="true"></div>
+  <div class="leak teal" aria-hidden="true"></div>
+
+  <div class="shell hero-content">
+    <!-- Kicker in alto -->
+    <div class="hero-kicker reveal">
+      <span class="dot" aria-hidden="true"></span>
+      <span class="label">Microdistilleria artigianale · Ferrara · dal 2018</span>
+    </div>
+
+    <!-- Titolo centrale -->
+    <div class="hero-title reveal">
+      <h1>
+        Distilla<br />
+        <span>il tuo</span><br />
+        <span class="dim">gin</span>
+      </h1>
+    </div>
+
+    <!-- Descrizione + CTA in basso -->
+    <div class="hero-foot reveal">
+      <p class="hero-desc">
+        Scegli le botaniche, distilla la tua ricetta e porta a casa una bottiglia <strong>con il tuo nome</strong> — London Dry artigianale, batch da 50 esemplari numerati.
+      </p>
+    </div>
+  </div>
+</header>
+
+<style>
+  .hero {
+    position: relative;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+  }
+
+  /* --- SFONDO --- */
+  .hero-bg {
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+  }
+  .hero-bg img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center 30%;
+    filter: brightness(0.65) saturate(0.3);
+  }
+
+  /* Gradiente: scuro in basso + bordi + velo verde */
+  .hero-overlay {
+    position: absolute;
+    inset: 0;
+    background:
+      linear-gradient(to bottom, rgba(5,5,5,.55) 0%, rgba(5,5,5,.0) 25%),
+      linear-gradient(to top, rgba(5,5,5,.95) 0%, rgba(5,5,5,.6) 35%, rgba(5,5,5,.0) 65%),
+      linear-gradient(to right, rgba(5,5,5,.4) 0%, rgba(5,5,5,.0) 60%),
+      rgba(4,20,8,0.22);
+  }
+
+  /* Light leaks */
+  .hero .leak.lime { width: 50vw; height: 50vw; top: -15vw; right: -8vw; opacity: .08; z-index: 1; }
+  .hero .leak.teal { width: 44vw; height: 44vw; bottom: -12vw; left: -8vw; opacity: .10; z-index: 1; }
+
+  /* --- CONTENUTO --- */
+  .hero-content {
+    position: relative;
+    z-index: 2;
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    padding-top: clamp(110px, 14vh, 160px);
+    padding-bottom: clamp(48px, 8vh, 100px);
+    gap: clamp(32px, 6vh, 64px);
+  }
+
+  .hero-kicker {
+    display: flex;
+    gap: 14px;
+    align-items: center;
+  }
+  .dot {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: var(--green);
+    box-shadow: 0 0 14px var(--green);
+    flex-shrink: 0;
+  }
+
+  /* --- TITOLO --- */
+  .hero-title {
+    position: relative;
+    display: flex;
+    align-items: flex-start;
+    gap: 24px;
+  }
+  .hero-title h1 {
+    font-size: var(--fs-hero);
+    font-weight: 600;
+    text-transform: uppercase;
+    line-height: .92;
+    text-shadow: 0 4px 60px rgba(0,0,0,.5);
+  }
+  .hero-title h1 .dim {
+    color: transparent;
+    -webkit-text-stroke: 1.6px rgba(255,255,255,.45);
+  }
+  .hero-batch {
+    writing-mode: vertical-rl;
+    font-size: 9px;
+    letter-spacing: .28em;
+    font-weight: 700;
+    text-transform: uppercase;
+    color: var(--green);
+    opacity: .8;
+    margin-top: 8px;
+    flex-shrink: 0;
+  }
+
+  /* --- FOOT --- */
+  .hero-foot {
+    display: flex;
+    flex-direction: column;
+    gap: 28px;
+    max-width: 480px;
+  }
+  .hero-desc {
+    font-size: clamp(15px, 1.4vw, 18px);
+    line-height: 1.6;
+    color: var(--faint);
+    font-weight: 300;
+  }
+  .hero-desc strong { color: #fff; font-weight: 500; }
+
+  /* Button */
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    padding: 15px 28px;
+    border-radius: 9999px;
+    font-size: 12px;
+    letter-spacing: .14em;
+    text-transform: uppercase;
+    font-weight: 700;
+    transition: .35s var(--ease);
+    width: fit-content;
+  }
+  .btn-green {
+    background: var(--green);
+    color: #071a12;
+  }
+  .btn-green:hover {
+    background: var(--green-bright);
+    transform: translateY(-2px);
+    box-shadow: 0 8px 32px rgba(114,184,156,.25);
+  }
+
+  /* Desktop: titolo ancora più grande, desc a destra */
+  @media (min-width: 900px) {
+    .hero-foot {
+      flex-direction: row;
+      align-items: flex-end;
+      max-width: 100%;
+      gap: 48px;
+    }
+    .hero-desc { max-width: 360px; }
+  }
+</style>

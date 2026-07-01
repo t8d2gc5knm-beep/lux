@@ -1,0 +1,56 @@
+@import "tailwindcss";
+
+:root {
+  /* COLORI — nero + verdi botanici */
+  --bg: #050505;
+  --bg-2: #0a0a0a;
+  --fg: #ffffff;
+  --muted: rgba(255, 255, 255, 0.42);
+  --faint: rgba(255, 255, 255, 0.62);
+  --line: rgba(255, 255, 255, 0.07);
+  --line-2: rgba(255, 255, 255, 0.14);
+  --green: #3d8040;        /* forest green botanico */
+  --green-bright: #5aab5e; /* hover / highlight */
+  --green-deep: #0f2212;   /* overlay card / profondità */
+  --glow-lime: #4a9048;    /* light leak caldo */
+  --glow-teal: #1a5c2a;    /* light leak freddo */
+
+  /* TIPOGRAFIA */
+  --font-display: "Clash Display", sans-serif;
+  --font-body: "Inter Variable", "Inter", system-ui, sans-serif;
+  --fs-hero: clamp(64px, 15vw, 260px);
+  --fs-h2: clamp(34px, 6vw, 76px);
+  --fs-h3: clamp(24px, 3.4vw, 46px);
+  --fs-body: clamp(17px, 1.5vw, 21px);
+
+  /* SPACING / LAYOUT */
+  --maxw: 1440px;
+  --gutter: clamp(20px, 5vw, 72px);
+  --section-y: clamp(70px, 11vw, 150px);
+
+  --radius: 2px;
+  --ease: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* Tailwind v4 CSS theme tokens */
+@theme {
+  --color-bg: #050505;
+  --color-bg-2: #0a0a0a;
+  --color-fg: #ffffff;
+  --color-green: #3d8040;
+  --color-green-bright: #5aab5e;
+  --color-green-deep: #0f2212;
+  --color-glow-lime: #4a9048;
+  --color-glow-teal: #1a5c2a;
+  --color-line: rgba(255, 255, 255, 0.07);
+  --color-line-2: rgba(255, 255, 255, 0.14);
+  --color-muted: rgba(255, 255, 255, 0.42);
+  --color-faint: rgba(255, 255, 255, 0.62);
+
+  --font-family-display: "Clash Display", sans-serif;
+  --font-family-body: "Inter Variable", "Inter", system-ui, sans-serif;
+
+  --ease-lux: cubic-bezier(0.22, 1, 0.36, 1);
+
+  --border-radius-lux: 2px;
+}

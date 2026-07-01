@@ -1,0 +1,133 @@
+---
+import { site } from "@/data/site";
+---
+
+<footer id="contatti">
+  <div class="leak lime" aria-hidden="true"></div>
+  <div class="shell">
+    <div class="foot-meta">
+      <div class="foot-col">
+        <div class="label green">Dove siamo</div>
+        <p>{site.nap.address}<br />{site.nap.city}</p>
+        <a href={site.nap.mapUrl} target="_blank" rel="noopener noreferrer">Apri sulla mappa →</a>
+      </div>
+      <div class="foot-col">
+        <div class="label green">Contatti</div>
+        <a href={site.social.whatsapp} target="_blank" rel="noopener noreferrer">{site.nap.phone}</a>
+        <a href={`mailto:${site.nap.email}`}>{site.nap.email}</a>
+      </div>
+      <div class="foot-col">
+        <div class="label green">Seguici</div>
+        <div class="foot-social">
+          <a href={site.social.instagram} target="_blank" rel="noopener noreferrer">Instagram</a>
+          <a href={site.social.whatsapp} target="_blank" rel="noopener noreferrer">WhatsApp</a>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="ghost" aria-hidden="true">LUX</div>
+  <div class="shell">
+    <div class="foot-legal">
+      <span>{site.nap.legal} — P.I. {site.nap.vatId}</span>
+      <span>London Dry Gin · Ferrara</span>
+    </div>
+  </div>
+</footer>
+
+<style>
+  footer {
+    position: relative;
+    background: var(--bg-2);
+    padding-top: clamp(70px, 10vw, 130px);
+    overflow: hidden;
+  }
+  footer .leak.lime { width: 34vw; height: 34vw; top: -8vw; right: -6vw; opacity: 0.10; }
+
+  .foot-top {
+    position: relative;
+    z-index: 2;
+    text-align: center;
+    padding-bottom: clamp(60px, 9vw, 120px);
+    border-bottom: 1px solid var(--line);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 24px;
+  }
+  .foot-mail {
+    display: inline-block;
+    font-family: var(--font-display);
+    font-weight: 600;
+    font-size: clamp(28px, 5.5vw, 82px);
+    letter-spacing: -0.04em;
+    border-bottom: 1px solid var(--line-2);
+    padding-bottom: 8px;
+    transition: opacity 0.4s, border-color 0.4s;
+  }
+  .foot-mail:hover { opacity: 0.6; border-color: var(--green); }
+
+  .foot-meta {
+    position: relative;
+    z-index: 2;
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 30px;
+    padding-block: clamp(34px, 4vw, 52px);
+  }
+  .foot-col .label { margin-bottom: 12px; }
+  .foot-col p,
+  .foot-col a {
+    font-size: 13px;
+    color: var(--faint);
+    font-weight: 300;
+    line-height: 1.7;
+    display: block;
+  }
+  .foot-col a:hover { color: var(--green); }
+
+  .foot-social { display: flex; gap: 22px; }
+  .foot-social a {
+    font-size: 11px;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    font-weight: 700;
+    color: #fff;
+  }
+  .foot-social a:hover { color: var(--green); }
+
+  .ghost {
+    position: relative;
+    z-index: 1;
+    text-align: center;
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: 30vw;
+    line-height: 0.7;
+    letter-spacing: -0.05em;
+    color: #fff;
+    opacity: 0.05;
+    margin-top: 20px;
+    margin-bottom: -7vw;
+    pointer-events: none;
+    user-select: none;
+  }
+  .foot-legal {
+    position: relative;
+    z-index: 2;
+    border-top: 1px solid var(--line);
+    padding-block: 22px;
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+  .foot-legal span {
+    font-size: 11px;
+    color: var(--muted);
+    letter-spacing: 0.04em;
+  }
+
+  @media (min-width: 760px) {
+    .foot-meta { grid-template-columns: repeat(3, 1fr); }
+  }
+</style>

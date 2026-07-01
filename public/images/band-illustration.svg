@@ -1,0 +1,373 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 600" preserveAspectRatio="xMidYMid slice">
+  <defs>
+    <!-- Sfondo -->
+    <radialGradient id="bg-glow" cx="52%" cy="50%" r="55%">
+      <stop offset="0%" stop-color="#0d2410" stop-opacity="1"/>
+      <stop offset="100%" stop-color="#050505" stop-opacity="1"/>
+    </radialGradient>
+
+    <!-- Alambicco — pallone (rame) -->
+    <radialGradient id="flask-fill" cx="38%" cy="35%" r="60%">
+      <stop offset="0%" stop-color="#8b5e2a" stop-opacity="0.55"/>
+      <stop offset="40%" stop-color="#5c3d1a" stop-opacity="0.4"/>
+      <stop offset="100%" stop-color="#1a0f06" stop-opacity="0.7"/>
+    </radialGradient>
+
+    <!-- Condensatore (vetro) -->
+    <linearGradient id="tube-fill" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#1a3d20" stop-opacity="0.6"/>
+      <stop offset="40%" stop-color="#3d8040" stop-opacity="0.25"/>
+      <stop offset="100%" stop-color="#0a1a0c" stop-opacity="0.5"/>
+    </linearGradient>
+
+    <!-- Luce riflessa sul pallone -->
+    <radialGradient id="flask-shine" cx="35%" cy="30%" r="35%">
+      <stop offset="0%" stop-color="rgba(255,255,255,0.18)"/>
+      <stop offset="100%" stop-color="rgba(255,255,255,0)"/>
+    </radialGradient>
+
+    <!-- Rame brillante collo -->
+    <linearGradient id="neck-grad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#3d200a" stop-opacity="0.8"/>
+      <stop offset="30%" stop-color="#c87d30" stop-opacity="0.6"/>
+      <stop offset="60%" stop-color="#8b5e2a" stop-opacity="0.5"/>
+      <stop offset="100%" stop-color="#2a1508" stop-opacity="0.7"/>
+    </linearGradient>
+
+    <clipPath id="flask-clip">
+      <circle cx="0" cy="0" r="105"/>
+    </clipPath>
+
+    <!-- Pattern tratteggio incisione -->
+    <pattern id="hatch-45" patternUnits="userSpaceOnUse" width="6" height="6" patternTransform="rotate(45)">
+      <line x1="0" y1="0" x2="0" y2="6" stroke="rgba(180,100,30,0.18)" stroke-width="1"/>
+    </pattern>
+    <pattern id="hatch-135" patternUnits="userSpaceOnUse" width="6" height="6" patternTransform="rotate(135)">
+      <line x1="0" y1="0" x2="0" y2="6" stroke="rgba(180,100,30,0.1)" stroke-width="1"/>
+    </pattern>
+    <pattern id="hatch-leaf" patternUnits="userSpaceOnUse" width="5" height="5" patternTransform="rotate(60)">
+      <line x1="0" y1="0" x2="0" y2="5" stroke="rgba(61,128,64,0.22)" stroke-width="0.8"/>
+    </pattern>
+
+    <filter id="glow-green">
+      <feGaussianBlur stdDeviation="6" result="blur"/>
+      <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+    <filter id="drop-shadow">
+      <feDropShadow dx="0" dy="4" stdDeviation="8" flood-color="#000" flood-opacity="0.7"/>
+    </filter>
+  </defs>
+
+  <!-- ─── SFONDO ─── -->
+  <rect width="1440" height="600" fill="url(#bg-glow)"/>
+
+  <!-- Alone verde centrale dietro l'alambicco -->
+  <ellipse cx="720" cy="300" rx="300" ry="220" fill="#1a3d1e" opacity="0.25" filter="url(#glow-green)"/>
+
+  <!-- ─── LINEE DI CONTESTO / CARTA DA INCISIONE ─── -->
+  <g stroke="rgba(255,255,255,0.025)" stroke-width="0.5">
+    <line x1="0" y1="150" x2="1440" y2="150"/>
+    <line x1="0" y1="300" x2="1440" y2="300"/>
+    <line x1="0" y1="450" x2="1440" y2="450"/>
+  </g>
+
+  <!-- ══════════════════════════════════════
+       ALAMBICCO IN RAME — centro
+  ══════════════════════════════════════ -->
+  <g transform="translate(620, 55)" filter="url(#drop-shadow)">
+
+    <!-- Ombra base -->
+    <ellipse cx="85" cy="500" rx="80" ry="18" fill="rgba(0,0,0,0.55)"/>
+
+    <!-- ── Pallone sferico ── -->
+    <circle cx="85" cy="290" r="105" fill="#0d0805"/>
+    <circle cx="85" cy="290" r="105" fill="url(#flask-fill)"/>
+    <!-- tratteggio incisione sul pallone -->
+    <clipPath id="flask-clip2"><circle cx="85" cy="290" r="104"/></clipPath>
+    <circle cx="85" cy="290" r="104" fill="url(#hatch-45)" clip-path="url(#flask-clip2)"/>
+    <circle cx="85" cy="290" r="104" fill="url(#hatch-135)" clip-path="url(#flask-clip2)" opacity="0.5"/>
+    <!-- riflesso luce -->
+    <ellipse cx="55" cy="245" rx="32" ry="24" fill="rgba(255,255,255,0.13)" transform="rotate(-20,55,245)"/>
+    <ellipse cx="48" cy="238" rx="14" ry="10" fill="rgba(255,255,255,0.22)" transform="rotate(-20,48,238)"/>
+    <!-- contorno rame -->
+    <circle cx="85" cy="290" r="105" fill="none" stroke="#b87030" stroke-width="1.5"/>
+    <circle cx="85" cy="290" r="105" fill="none" stroke="rgba(220,140,50,0.3)" stroke-width="0.6" stroke-dasharray="2 180" stroke-dashoffset="90"/>
+
+    <!-- nervature metalliche pallone -->
+    <path d="M20,220 C40,210 65,206 85,206 C105,206 130,210 150,220" fill="none" stroke="rgba(180,100,30,0.25)" stroke-width="1"/>
+    <path d="M5,280 C25,278 55,276 85,276 C115,276 145,278 165,280" fill="none" stroke="rgba(180,100,30,0.2)" stroke-width="0.8"/>
+    <path d="M10,340 C30,342 58,344 85,344 C112,344 140,342 160,340" fill="none" stroke="rgba(180,100,30,0.15)" stroke-width="0.8"/>
+
+    <!-- ── Collo ── -->
+    <path d="M58,188 C58,158 112,158 112,188 L112,210 L58,210 Z" fill="url(#neck-grad)"/>
+    <path d="M58,188 C58,158 112,158 112,188 L112,210 L58,210 Z" fill="url(#hatch-45)" opacity="0.5"/>
+    <line x1="58" y1="188" x2="58" y2="210" stroke="#b87030" stroke-width="1.2"/>
+    <line x1="112" y1="188" x2="112" y2="210" stroke="#b87030" stroke-width="1.2"/>
+    <!-- flangia rame -->
+    <rect x="54" y="206" width="62" height="8" rx="1" fill="#5c3d1a" stroke="#c8812a" stroke-width="1"/>
+    <rect x="56" y="207" width="58" height="6" rx="1" fill="none" stroke="rgba(220,160,60,0.4)" stroke-width="0.5"/>
+
+    <!-- ── Testa/cappello ── -->
+    <ellipse cx="85" cy="155" rx="38" ry="12" fill="#3d200a" stroke="#b87030" stroke-width="1.2"/>
+    <path d="M47,155 C47,128 123,128 123,155" fill="url(#neck-grad)" stroke="#b87030" stroke-width="1.2"/>
+    <!-- foro uscita vapore -->
+    <ellipse cx="85" cy="128" rx="14" ry="5" fill="#1a0f06" stroke="#c8812a" stroke-width="1"/>
+    <!-- vite/bulloni decorativi -->
+    <circle cx="55" cy="148" r="3" fill="#3d200a" stroke="#c8812a" stroke-width="0.8"/>
+    <circle cx="115" cy="148" r="3" fill="#3d200a" stroke="#c8812a" stroke-width="0.8"/>
+    <circle cx="85" cy="140" r="3" fill="#3d200a" stroke="#c8812a" stroke-width="0.8"/>
+
+    <!-- ── Braccio di discesa (tubo vapor) ── -->
+    <path d="M85,123 C85,90 145,75 175,90 C220,110 240,170 245,230"
+          fill="none" stroke="#b87030" stroke-width="9"/>
+    <path d="M85,123 C85,90 145,75 175,90 C220,110 240,170 245,230"
+          fill="none" stroke="rgba(220,160,60,0.4)" stroke-width="2" stroke-dasharray="3 6"/>
+    <!-- tubo interno (hollow) -->
+    <path d="M85,123 C85,90 145,75 175,90 C220,110 240,170 245,230"
+          fill="none" stroke="#0d0805" stroke-width="5"/>
+
+    <!-- ── Condensatore (serpentino di vetro) ── -->
+    <!-- corpo condensatore -->
+    <rect x="235" y="228" width="52" height="190" rx="8" fill="url(#tube-fill)" stroke="#3d8040" stroke-width="1.2"/>
+    <rect x="237" y="230" width="48" height="186" rx="7" fill="none" stroke="rgba(100,200,110,0.15)" stroke-width="0.6"/>
+    <!-- serpentino interno -->
+    <path d="M245,248 C255,248 278,258 278,270 C278,282 245,290 245,302 C245,314 278,322 278,334 C278,346 245,354 245,366 C245,378 278,386 278,398"
+          fill="none" stroke="rgba(61,128,64,0.6)" stroke-width="2.5"/>
+    <!-- riflessione vetro -->
+    <rect x="240" y="234" width="8" height="178" rx="4" fill="rgba(255,255,255,0.1)"/>
+    <!-- linee orizzontali (liquido) -->
+    <line x1="242" y1="290" x2="282" y2="290" stroke="rgba(61,128,64,0.2)" stroke-width="0.7"/>
+    <line x1="242" y1="330" x2="282" y2="330" stroke="rgba(61,128,64,0.2)" stroke-width="0.7"/>
+    <line x1="242" y1="370" x2="282" y2="370" stroke="rgba(61,128,64,0.2)" stroke-width="0.7"/>
+
+    <!-- connessione tubo→condensatore -->
+    <path d="M245,230 C245,228 258,228 261,228" fill="none" stroke="#b87030" stroke-width="7"/>
+    <path d="M245,230 C245,228 258,228 261,228" fill="none" stroke="#0d0805" stroke-width="3"/>
+
+    <!-- ── Uscita distillato + gocce ── -->
+    <path d="M278,418 C290,418 295,424 295,430" fill="none" stroke="#3d8040" stroke-width="2.5"/>
+    <!-- goccia 1 -->
+    <path d="M295,435 C295,435 292,444 295,448 C298,452 301,448 298,444 Z" fill="#3d8040" opacity="0.9"/>
+    <!-- goccia 2 (cadente) -->
+    <path d="M295,455 C295,455 292,463 295,467 C298,471 301,467 298,463 Z" fill="#3d8040" opacity="0.6"/>
+    <!-- goccia 3 (piccola) -->
+    <circle cx="295" cy="476" r="2.5" fill="#3d8040" opacity="0.35"/>
+
+    <!-- ── Treppiede ── -->
+    <rect x="20" y="393" width="130" height="10" rx="3" fill="#2a1508" stroke="#8b5e2a" stroke-width="1"/>
+    <!-- gambe -->
+    <path d="M35,403 L10,490 L60,490 Z" fill="#1a0f06" stroke="#8b5e2a" stroke-width="1"/>
+    <path d="M135,403 L160,490 L110,490 Z" fill="#1a0f06" stroke="#8b5e2a" stroke-width="1"/>
+    <line x1="10" y1="490" x2="160" y2="490" stroke="#8b5e2a" stroke-width="1.5"/>
+    <!-- brace / fuoco stilizzato -->
+    <path d="M42,490 C42,475 48,465 52,455 C55,447 50,438 55,432 C59,442 64,445 62,432 C68,440 72,450 72,462 C72,450 77,442 80,432 C84,442 78,448 82,460 C86,448 92,440 94,432 C96,445 90,452 95,462 C98,455 106,447 108,490" fill="rgba(61,128,64,0.08)" stroke="rgba(61,128,64,0.35)" stroke-width="0.8" fill-rule="evenodd"/>
+    <!-- bagliore brace -->
+    <ellipse cx="75" cy="488" rx="35" ry="6" fill="rgba(61,128,64,0.15)"/>
+
+    <!-- ── Bollore nel pallone (bolle) ── -->
+    <circle cx="70" cy="330" r="7" fill="none" stroke="rgba(180,100,30,0.3)" stroke-width="0.8"/>
+    <circle cx="95" cy="350" r="5" fill="none" stroke="rgba(180,100,30,0.25)" stroke-width="0.8"/>
+    <circle cx="80" cy="360" r="4" fill="none" stroke="rgba(180,100,30,0.2)" stroke-width="0.7"/>
+    <circle cx="60" cy="355" r="3" fill="none" stroke="rgba(180,100,30,0.2)" stroke-width="0.7"/>
+
+    <!-- ── Etichetta incisa sul pallone ── -->
+    <text x="85" y="295" text-anchor="middle" font-family="Georgia, serif" font-size="9" fill="rgba(200,130,50,0.5)" letter-spacing="3" text-decoration="none">LUX</text>
+    <text x="85" y="308" text-anchor="middle" font-family="Georgia, serif" font-size="6.5" fill="rgba(200,130,50,0.35)" letter-spacing="1.5">DISTILLERY</text>
+    <ellipse cx="85" cy="300" rx="28" ry="16" fill="none" stroke="rgba(200,130,50,0.2)" stroke-width="0.7"/>
+  </g>
+
+  <!-- ══════════════════════════════════════
+       GINEPRO SINISTRO — dettagliato
+  ══════════════════════════════════════ -->
+  <g transform="translate(30, 0)" opacity="0.92">
+    <!-- stelo principale -->
+    <path d="M80,600 C85,520 95,440 110,360 C122,295 138,230 155,165 C168,110 182,60 192,15"
+          fill="none" stroke="#2d6030" stroke-width="2.5"/>
+
+    <!-- rami secondari e foglie — sx -->
+    <!-- ramo 1 sx -->
+    <path d="M92,550 C65,535 38,510 18,478" fill="none" stroke="#3d8040" stroke-width="1.6"/>
+    <path d="M18,478 C10,466 6,453 8,440" fill="none" stroke="#3d8040" stroke-width="1.2"/>
+    <!-- foglioline su ramo 1 -->
+    <path d="M38,510 C34,502 30,493 34,486 C38,479 46,480 48,488 C50,496 46,508 38,510Z" fill="#1e4521" stroke="#3d8040" stroke-width="0.8"/>
+    <path d="M22,487 C18,479 16,470 20,463 C24,456 32,458 32,466 C32,474 28,484 22,487Z" fill="#1e4521" stroke="#3d8040" stroke-width="0.8"/>
+    <path d="M55,525 C51,516 49,506 54,499 C59,492 67,494 67,503 C67,511 62,522 55,525Z" fill="#1e4521" stroke="#3d8040" stroke-width="0.8"/>
+
+    <!-- ramo 2 sx -->
+    <path d="M102,482 C72,463 45,438 28,405" fill="none" stroke="#3d8040" stroke-width="1.5"/>
+    <path d="M45,438 C38,428 32,416 36,404" fill="none" stroke="#3d8040" stroke-width="1.1"/>
+    <path d="M28,407 C22,397 20,385 26,375" fill="none" stroke="#3d8040" stroke-width="1"/>
+    <!-- foglioline ramo 2 -->
+    <path d="M42,442 C36,433 34,422 39,415 C44,408 53,411 52,420 C51,429 46,440 42,442Z" fill="#1e4521" stroke="#3d8040" stroke-width="0.8"/>
+    <path d="M62,460 C56,450 54,439 60,432 C66,425 75,428 73,437 C71,446 66,457 62,460Z" fill="#1e4521" stroke="#3d8040" stroke-width="0.8"/>
+    <!-- bacche -->
+    <circle cx="29" cy="403" r="6.5" fill="#1a3d1e" stroke="#5aab5e" stroke-width="1.2"/>
+    <circle cx="29" cy="403" r="3.5" fill="#3d8040"/>
+    <circle cx="27" cy="401" r="1" fill="rgba(255,255,255,0.4)"/>
+    <circle cx="36" cy="374" r="5.5" fill="#1a3d1e" stroke="#5aab5e" stroke-width="1"/>
+    <circle cx="36" cy="374" r="3" fill="#3d8040"/>
+
+    <!-- ramo 3 sx -->
+    <path d="M115,415 C85,395 58,368 45,334" fill="none" stroke="#3d8040" stroke-width="1.4"/>
+    <path d="M55,375 C44,356 40,335 46,316" fill="none" stroke="#3d8040" stroke-width="1"/>
+    <!-- foglie -->
+    <path d="M58,372 C52,362 50,350 56,342 C62,334 72,337 70,346 C68,355 63,368 58,372Z" fill="#1e4521" stroke="#3d8040" stroke-width="0.8"/>
+    <path d="M74,393 C68,383 66,371 72,363 C78,355 88,358 86,367 C84,376 79,389 74,393Z" fill="#1e4521" stroke="#3d8040" stroke-width="0.8"/>
+    <!-- bacche cluster -->
+    <circle cx="46" cy="313" r="6" fill="#1a3d1e" stroke="#5aab5e" stroke-width="1.1"/>
+    <circle cx="46" cy="313" r="3.2" fill="#3d8040"/>
+    <circle cx="44" cy="311" r="1" fill="rgba(255,255,255,0.4)"/>
+    <circle cx="55" cy="308" r="5" fill="#1a3d1e" stroke="#5aab5e" stroke-width="1"/>
+    <circle cx="55" cy="308" r="2.8" fill="#3d8040"/>
+    <circle cx="40" cy="320" r="4.5" fill="#1a3d1e" stroke="#5aab5e" stroke-width="0.9"/>
+    <circle cx="40" cy="320" r="2.5" fill="#3d8040"/>
+
+    <!-- rami dx dello stelo -->
+    <path d="M100,490 C128,472 155,448 166,415" fill="none" stroke="#3d8040" stroke-width="1.5"/>
+    <path d="M150,452 C162,436 168,418 165,400" fill="none" stroke="#3d8040" stroke-width="1.1"/>
+    <!-- foglie dx -->
+    <path d="M148,456 C154,446 162,436 170,432 C178,428 182,436 178,444 C174,452 162,458 148,456Z" fill="#1e4521" stroke="#3d8040" stroke-width="0.8"/>
+    <path d="M126,477 C132,466 142,456 150,452 C158,448 162,456 158,464 C154,472 140,479 126,477Z" fill="#1e4521" stroke="#3d8040" stroke-width="0.8"/>
+
+    <path d="M108,422 C138,400 164,372 172,338" fill="none" stroke="#3d8040" stroke-width="1.4"/>
+    <path d="M165,374 C175,356 178,336 174,318" fill="none" stroke="#3d8040" stroke-width="1"/>
+    <!-- foglie -->
+    <path d="M164,378 C170,367 178,356 188,352 C198,348 202,358 196,366 C190,374 176,381 164,378Z" fill="#1e4521" stroke="#3d8040" stroke-width="0.8"/>
+    <!-- bacca -->
+    <circle cx="174" cy="315" r="6" fill="#1a3d1e" stroke="#5aab5e" stroke-width="1.1"/>
+    <circle cx="174" cy="315" r="3.2" fill="#3d8040"/>
+    <circle cx="172" cy="313" r="1" fill="rgba(255,255,255,0.35)"/>
+
+    <!-- rami alti -->
+    <path d="M128,348 C100,326 78,298 72,264" fill="none" stroke="#3d8040" stroke-width="1.3"/>
+    <path d="M142,278 C165,254 180,226 178,196" fill="none" stroke="#3d8040" stroke-width="1.2"/>
+    <path d="M80,310 C56,285 46,256 52,225" fill="none" stroke="#3d8040" stroke-width="1.1"/>
+    <!-- foglie alte -->
+    <path d="M74,268 C68,257 66,244 73,236 C80,228 91,232 88,241 C85,250 79,263 74,268Z" fill="#1e4521" stroke="#3d8040" stroke-width="0.7"/>
+    <path d="M55,230 C49,218 48,204 55,196 C62,188 73,193 70,202 C67,211 61,224 55,230Z" fill="#1e4521" stroke="#3d8040" stroke-width="0.7"/>
+    <!-- cluster bacche alto -->
+    <circle cx="178" cy="192" r="7" fill="#1a3d1e" stroke="#5aab5e" stroke-width="1.2"/>
+    <circle cx="178" cy="192" r="3.8" fill="#3d8040"/>
+    <circle cx="176" cy="190" r="1.2" fill="rgba(255,255,255,0.4)"/>
+    <circle cx="188" cy="186" r="5.5" fill="#1a3d1e" stroke="#5aab5e" stroke-width="1"/>
+    <circle cx="188" cy="186" r="3" fill="#3d8040"/>
+    <circle cx="170" cy="184" r="5" fill="#1a3d1e" stroke="#5aab5e" stroke-width="1"/>
+    <circle cx="170" cy="184" r="2.8" fill="#3d8040"/>
+    <circle cx="182" cy="200" r="4.5" fill="#1a3d1e" stroke="#5aab5e" stroke-width="0.9"/>
+    <circle cx="182" cy="200" r="2.5" fill="#3d8040"/>
+  </g>
+
+  <!-- ══════════════════════════════════════
+       LIMONE in sezione — destra
+  ══════════════════════════════════════ -->
+  <g transform="translate(1140, 160)" opacity="0.88">
+    <!-- ombra -->
+    <ellipse cx="95" cy="268" rx="88" ry="16" fill="rgba(0,0,0,0.4)"/>
+
+    <!-- scorza esterna (sezione intera) -->
+    <circle cx="95" cy="155" r="92" fill="#1a1a06" stroke="#8a8420" stroke-width="1.8"/>
+    <!-- scorza spessa gialla -->
+    <circle cx="95" cy="155" r="92" fill="none" stroke="#6b6615" stroke-width="16" opacity="0.7"/>
+    <!-- pith bianco interno -->
+    <circle cx="95" cy="155" r="76" fill="#0d0d04" stroke="#4a4a18" stroke-width="1"/>
+    <!-- polpa base -->
+    <circle cx="95" cy="155" r="74" fill="#141408"/>
+
+    <!-- spicchi (8) con incisione -->
+    <!-- setto centrale -->
+    <circle cx="95" cy="155" r="12" fill="#1a1a08" stroke="#6b6615" stroke-width="1"/>
+    <!-- linee setti -->
+    <line x1="95" y1="83" x2="95" y2="155" stroke="#6b6615" stroke-width="1.2"/>
+    <line x1="95" y1="155" x2="95" y2="227" stroke="#6b6615" stroke-width="1.2"/>
+    <line x1="23" y1="155" x2="95" y2="155" stroke="#6b6615" stroke-width="1.2"/>
+    <line x1="95" y1="155" x2="167" y2="155" stroke="#6b6615" stroke-width="1.2"/>
+    <line x1="44" y1="104" x2="95" y2="155" stroke="#6b6615" stroke-width="1"/>
+    <line x1="95" y1="155" x2="146" y2="206" stroke="#6b6615" stroke-width="1"/>
+    <line x1="146" y1="104" x2="95" y2="155" stroke="#6b6615" stroke-width="1"/>
+    <line x1="95" y1="155" x2="44" y2="206" stroke="#6b6615" stroke-width="1"/>
+
+    <!-- polpa degli spicchi (fill verde-giallo tenue) -->
+    <path d="M95,155 L95,83 A72,72 0 0,1 146,104 Z" fill="#1a1e06" opacity="0.7"/>
+    <path d="M95,155 L146,104 A72,72 0 0,1 167,155 Z" fill="#161a05" opacity="0.7"/>
+    <path d="M95,155 L167,155 A72,72 0 0,1 146,206 Z" fill="#1a1e06" opacity="0.7"/>
+    <path d="M95,155 L146,206 A72,72 0 0,1 95,227 Z" fill="#161a05" opacity="0.7"/>
+    <path d="M95,155 L95,227 A72,72 0 0,1 44,206 Z" fill="#1a1e06" opacity="0.7"/>
+    <path d="M95,155 L44,206 A72,72 0 0,1 23,155 Z" fill="#161a05" opacity="0.7"/>
+    <path d="M95,155 L23,155 A72,72 0 0,1 44,104 Z" fill="#1a1e06" opacity="0.7"/>
+    <path d="M95,155 L44,104 A72,72 0 0,1 95,83 Z" fill="#161a05" opacity="0.7"/>
+
+    <!-- tratteggio incisione sugli spicchi -->
+    <clipPath id="lemon-clip"><circle cx="95" cy="155" r="73"/></clipPath>
+    <rect x="22" y="82" width="146" height="146" fill="url(#hatch-leaf)" clip-path="url(#lemon-clip)" opacity="0.6"/>
+
+    <!-- nervatura centrale di ogni spicchio (piccole linee curve) -->
+    <path d="M95,155 C95,135 103,110 95,83" fill="none" stroke="rgba(120,120,30,0.25)" stroke-width="0.6"/>
+    <path d="M95,155 C108,148 138,138 167,155" fill="none" stroke="rgba(120,120,30,0.25)" stroke-width="0.6"/>
+    <path d="M95,155 C95,168 108,195 146,206" fill="none" stroke="rgba(120,120,30,0.2)" stroke-width="0.6"/>
+    <path d="M95,155 C82,148 56,140 23,155" fill="none" stroke="rgba(120,120,30,0.2)" stroke-width="0.6"/>
+
+    <!-- vescicole olio nella scorza -->
+    <circle cx="95" cy="66" r="2.5" fill="rgba(140,140,20,0.3)"/>
+    <circle cx="138" cy="76" r="2" fill="rgba(140,140,20,0.3)"/>
+    <circle cx="162" cy="112" r="2.5" fill="rgba(140,140,20,0.3)"/>
+    <circle cx="168" cy="158" r="2" fill="rgba(140,140,20,0.25)"/>
+    <circle cx="52" cy="70" r="2" fill="rgba(140,140,20,0.3)"/>
+    <circle cx="24" cy="115" r="2.5" fill="rgba(140,140,20,0.3)"/>
+    <circle cx="22" cy="198" r="2" fill="rgba(140,140,20,0.25)"/>
+
+    <!-- riflessione sulla scorza -->
+    <path d="M30,90 C45,75 70,68 90,70" fill="none" stroke="rgba(255,255,200,0.12)" stroke-width="3"/>
+
+    <!-- contorno finale nitido -->
+    <circle cx="95" cy="155" r="92" fill="none" stroke="#6b6615" stroke-width="1.5"/>
+
+    <!-- foglia limone -->
+    <path d="M150,72 C175,45 210,38 225,55 C210,42 188,55 175,72 C188,58 205,62 212,78 C198,65 178,68 165,82 C178,70 192,76 195,92 C182,80 162,80 155,95 C162,82 148,70 150,72Z" fill="#1a2e0a" stroke="#3d6020" stroke-width="1.2"/>
+    <!-- nervatura foglia -->
+    <path d="M150,72 C172,74 195,80 195,92" fill="none" stroke="rgba(80,140,40,0.5)" stroke-width="0.8"/>
+    <path d="M160,78 C172,76 185,79 190,86" fill="none" stroke="rgba(80,140,40,0.3)" stroke-width="0.5"/>
+  </g>
+
+  <!-- ══════════════════════════════════════
+       ROSMARINO in basso a destra
+  ══════════════════════════════════════ -->
+  <g transform="translate(1300, 280)" opacity="0.6" stroke="#2d5020" fill="none">
+    <path d="M40,320 C38,260 36,200 42,140 C46,100 52,60 58,20" stroke-width="1.8" fill="none"/>
+    <!-- aghi dx (coppie) -->
+    <line x1="42" y1="295" x2="60" y2="285"/><line x1="42" y1="295" x2="24" y2="285"/>
+    <line x1="42" y1="275" x2="62" y2="264"/><line x1="42" y1="275" x2="22" y2="264"/>
+    <line x1="42" y1="255" x2="63" y2="244"/><line x1="42" y1="255" x2="21" y2="244"/>
+    <line x1="42" y1="235" x2="62" y2="224"/><line x1="42" y1="235" x2="22" y2="224"/>
+    <line x1="43" y1="215" x2="64" y2="204"/><line x1="43" y1="215" x2="22" y2="204"/>
+    <line x1="44" y1="195" x2="65" y2="184"/><line x1="44" y1="195" x2="23" y2="184"/>
+    <line x1="45" y1="175" x2="66" y2="164"/><line x1="45" y1="175" x2="24" y2="164"/>
+    <line x1="46" y1="155" x2="66" y2="144"/><line x1="46" y1="155" x2="26" y2="144"/>
+    <line x1="48" y1="135" x2="67" y2="124"/><line x1="48" y1="135" x2="29" y2="124"/>
+    <line x1="50" y1="115" x2="68" y2="104"/><line x1="50" y1="115" x2="32" y2="104"/>
+    <line x1="52" y1="95"  x2="69" y2="84"/> <line x1="52" y1="95"  x2="35" y2="84"/>
+    <line x1="54" y1="75"  x2="70" y2="64"/> <line x1="54" y1="75"  x2="38" y2="64"/>
+    <line x1="56" y1="55"  x2="70" y2="44"/> <line x1="56" y1="55"  x2="42" y2="44"/>
+  </g>
+
+  <!-- ══════════════════════════════════════
+       CARDAMOMO / bacche piccole al centro-alto
+  ══════════════════════════════════════ -->
+  <g transform="translate(950, 30)" opacity="0.5" stroke="#3d5020" fill="none">
+    <path d="M20,200 C22,160 26,120 30,80 C33,50 36,25 38,0" stroke-width="1.5" fill="none"/>
+    <path d="M20,170 C5,155 -5,135 -2,115" stroke-width="1.1"/>
+    <path d="M22,135 C8,118 0,98 4,78" stroke-width="1"/>
+    <path d="M25,100 C40,85 50,65 48,45" stroke-width="1.1"/>
+    <!-- baccelli -->
+    <ellipse cx="-2" cy="113" rx="7" ry="11" fill="#1a2210" stroke="#4a6028" stroke-width="1" transform="rotate(-20,-2,113)"/>
+    <ellipse cx="4" cy="76" rx="6" ry="10" fill="#1a2210" stroke="#4a6028" stroke-width="1" transform="rotate(15,4,76)"/>
+    <ellipse cx="48" cy="43" rx="6" ry="10" fill="#1a2210" stroke="#4a6028" stroke-width="1" transform="rotate(-30,48,43)"/>
+    <!-- nervature baccelli -->
+    <line x1="-6" y1="107" x2="2" y2="119" stroke="rgba(100,140,40,0.3)" stroke-width="0.6"/>
+    <line x1="0" y1="70" x2="8" y2="82" stroke="rgba(100,140,40,0.3)" stroke-width="0.6"/>
+  </g>
+
+  <!-- Firma / watermark tenue -->
+  <text x="720" y="570" text-anchor="middle" font-family="Georgia, serif" font-size="10" fill="rgba(61,128,64,0.25)" letter-spacing="6">MICRODISTILLERIA · FERRARA · EST. 2018</text>
+  <line x1="320" y1="570" x2="580" y2="570" stroke="rgba(61,128,64,0.15)" stroke-width="0.5"/>
+  <line x1="860" y1="570" x2="1120" y2="570" stroke="rgba(61,128,64,0.15)" stroke-width="0.5"/>
+</svg>

@@ -1,0 +1,507 @@
+---
+import AnimationLayout from "@/layouts/AnimationLayout.astro";
+---
+
+<AnimationLayout>
+<svg id="scene" viewBox="0 0 1440 900" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid meet">
+<defs>
+  <!-- Background glow -->
+  <radialGradient id="bg-glow" cx="60%" cy="78%" r="50%">
+    <stop offset="0%" stop-color="#0d2212"/>
+    <stop offset="100%" stop-color="#050505"/>
+  </radialGradient>
+
+  <!-- Bottle body gradient (dark green glass) -->
+  <linearGradient id="bottle-grad" x1="0%" y1="0%" x2="100%" y2="0%">
+    <stop offset="0%"   stop-color="#06120a"/>
+    <stop offset="18%"  stop-color="#1a3d20"/>
+    <stop offset="38%"  stop-color="#0f2712"/>
+    <stop offset="62%"  stop-color="#1a3820"/>
+    <stop offset="82%"  stop-color="#0c2010"/>
+    <stop offset="100%" stop-color="#040c06"/>
+  </linearGradient>
+
+  <!-- Bottle neck gradient -->
+  <linearGradient id="neck-grad" x1="0%" y1="0%" x2="100%" y2="0%">
+    <stop offset="0%"   stop-color="#040c06"/>
+    <stop offset="30%"  stop-color="#1a3d20"/>
+    <stop offset="70%"  stop-color="#0f2712"/>
+    <stop offset="100%" stop-color="#040c06"/>
+  </linearGradient>
+
+  <!-- Cork gradient -->
+  <linearGradient id="cork-grad" x1="0%" y1="0%" x2="100%" y2="100%">
+    <stop offset="0%"   stop-color="#c8a040"/>
+    <stop offset="50%"  stop-color="#a07828"/>
+    <stop offset="100%" stop-color="#7a5a14"/>
+  </linearGradient>
+
+  <!-- Label background -->
+  <linearGradient id="label-grad" x1="0%" y1="0%" x2="0%" y2="100%">
+    <stop offset="0%"   stop-color="rgba(240,230,200,0.92)"/>
+    <stop offset="100%" stop-color="rgba(220,210,180,0.88)"/>
+  </linearGradient>
+
+  <!-- Glass gradient (crystal look) -->
+  <linearGradient id="glass-grad" x1="0%" y1="0%" x2="100%" y2="0%">
+    <stop offset="0%"   stop-color="rgba(255,255,255,0.03)"/>
+    <stop offset="18%"  stop-color="rgba(255,255,255,0.14)"/>
+    <stop offset="50%"  stop-color="rgba(255,255,255,0.05)"/>
+    <stop offset="82%"  stop-color="rgba(255,255,255,0.12)"/>
+    <stop offset="100%" stop-color="rgba(255,255,255,0.02)"/>
+  </linearGradient>
+
+  <!-- Liquid gradient (gin) -->
+  <linearGradient id="liquid-grad" x1="0%" y1="0%" x2="100%" y2="0%">
+    <stop offset="0%"   stop-color="rgba(40,90,50,0.75)"/>
+    <stop offset="50%"  stop-color="rgba(65,130,70,0.70)"/>
+    <stop offset="100%" stop-color="rgba(35,75,42,0.75)"/>
+  </linearGradient>
+
+  <!-- Liquid surface shimmer -->
+  <linearGradient id="surface-grad" x1="0%" y1="0%" x2="100%" y2="0%">
+    <stop offset="0%"   stop-color="rgba(80,160,90,0.3)"/>
+    <stop offset="50%"  stop-color="rgba(120,200,130,0.5)"/>
+    <stop offset="100%" stop-color="rgba(80,160,90,0.3)"/>
+  </linearGradient>
+
+  <!-- Pour stream gradient -->
+  <linearGradient id="pour-grad" x1="0%" y1="0%" x2="0%" y2="100%">
+    <stop offset="0%"   stop-color="rgba(61,128,64,0.8)"/>
+    <stop offset="100%" stop-color="rgba(61,128,64,0.2)"/>
+  </linearGradient>
+
+  <!-- ClipPath for glass bowl fill -->
+  <clipPath id="bowl-clip">
+    <!-- Copa gin glass bowl interior -->
+    <path d="M 870,530 C 830,530 795,510 795,460 C 795,400 810,350 830,330 L 910,330 C 930,350 945,400 945,460 C 945,510 910,530 870,530 Z"/>
+  </clipPath>
+
+  <!-- ClipPath for pour stream inside glass -->
+  <clipPath id="pour-in-glass">
+    <rect x="795" y="330" width="150" height="200"/>
+  </clipPath>
+
+  <!-- Drop shadow for bottle -->
+  <filter id="bottle-shadow">
+    <feDropShadow dx="6" dy="12" stdDeviation="14" flood-color="rgba(0,0,0,0.7)"/>
+  </filter>
+
+  <!-- Drop shadow for glass -->
+  <filter id="glass-shadow">
+    <feDropShadow dx="4" dy="8" stdDeviation="10" flood-color="rgba(0,0,0,0.5)"/>
+  </filter>
+
+  <!-- Green glow filter -->
+  <filter id="green-glow">
+    <feGaussianBlur stdDeviation="8" result="blur"/>
+    <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
+  </filter>
+
+  <!-- Soft blur for atmosphere -->
+  <filter id="soft-blur">
+    <feGaussianBlur stdDeviation="3"/>
+  </filter>
+</defs>
+
+<!-- ── BACKGROUND ── -->
+<rect id="bg" width="1440" height="900" fill="#050505"/>
+<rect id="bg-glow-el" width="1440" height="900" fill="url(#bg-glow)" opacity="0"/>
+
+<!-- Floor reflection line -->
+<line id="floor-line" x1="300" y1="760" x2="1140" y2="760" stroke="rgba(61,128,64,0)" stroke-width="1"/>
+
+<!-- ── LUX TITLE (left side) ── -->
+<g id="title-group" opacity="0">
+  <text id="lux-text"
+    x="210" y="210"
+    font-family="'Clash Display', sans-serif"
+    font-size="180"
+    font-weight="700"
+    letter-spacing="-8"
+    fill="#ffffff">LUX</text>
+  <text id="degree-text"
+    x="545" y="178"
+    font-family="'Clash Display', sans-serif"
+    font-size="48"
+    font-weight="600"
+    fill="#3d8040">°</text>
+  <text id="sub-text"
+    x="212" y="248"
+    font-family="'Clash Display', sans-serif"
+    font-size="13"
+    font-weight="500"
+    letter-spacing="5"
+    fill="rgba(255,255,255,0.38)">GIN BAR &amp; DISTILLERY · FERRARA · EST. 2018</text>
+  <!-- Decorative line under title -->
+  <line id="title-line" x1="212" y1="265" x2="212" y2="265" stroke="rgba(61,128,64,0.5)" stroke-width="1"/>
+</g>
+
+<!-- ── TAGLINE (bottom left) ── -->
+<text id="tagline"
+  x="212" y="820"
+  font-family="'Clash Display', sans-serif"
+  font-size="11"
+  font-weight="500"
+  letter-spacing="4"
+  fill="rgba(255,255,255,0)"
+  text-transform="uppercase">BATCH N°__ / 050 · LONDON DRY · 40% VOL</text>
+
+<!-- ══════════════════════════════════
+     BOTTIGLIA — pivot base at (630, 755)
+     Ruota +60° per versare
+══════════════════════════════════ -->
+<g id="bottle-pivot" style="transform-origin: 630px 755px; transform: rotate(0deg)">
+
+  <!-- Ombra bottiglia -->
+  <ellipse id="bottle-shadow-el" cx="630" cy="758" rx="40" ry="10"
+    fill="rgba(0,0,0,0.5)" filter="url(#soft-blur)"/>
+
+  <!-- ─ BODY ─ -->
+  <!-- Fondo bottiglia -->
+  <ellipse cx="630" cy="755" rx="34" ry="9" fill="#060e08"/>
+  <ellipse cx="630" cy="751" rx="32" ry="7" fill="#0a1a0c"/>
+
+  <!-- Corpo principale -->
+  <rect x="596" y="520" width="68" height="235" rx="5" fill="url(#bottle-grad)" filter="url(#bottle-shadow)"/>
+
+  <!-- Spalle (transizione corpo→collo) -->
+  <path d="M596,520 C596,495 608,480 618,468 L642,468 C652,480 664,495 664,520 Z"
+    fill="url(#bottle-grad)"/>
+
+  <!-- Riflesso vetro corpo (striscia chiara sx) -->
+  <rect x="602" y="530" width="7" height="210" rx="3.5" fill="rgba(255,255,255,0.07)"/>
+  <!-- Riflesso dx più sottile -->
+  <rect x="655" y="545" width="4" height="195" rx="2" fill="rgba(255,255,255,0.04)"/>
+
+  <!-- ─ ETICHETTA ─ -->
+  <rect x="601" y="548" width="58" height="135" rx="2" fill="url(#label-grad)"/>
+  <!-- Bordo etichetta -->
+  <rect x="601" y="548" width="58" height="135" rx="2" fill="none" stroke="rgba(180,150,50,0.6)" stroke-width="1"/>
+  <!-- Bordo interno -->
+  <rect x="604" y="552" width="52" height="127" rx="1" fill="none" stroke="rgba(180,150,50,0.3)" stroke-width="0.5"/>
+  <!-- Testo etichetta -->
+  <text x="630" y="580" text-anchor="middle" font-family="Georgia, serif" font-size="14" font-weight="700"
+    fill="#1a0a02" letter-spacing="3">LUX</text>
+  <line x1="610" y1="586" x2="650" y2="586" stroke="rgba(80,50,10,0.4)" stroke-width="0.7"/>
+  <text x="630" y="600" text-anchor="middle" font-family="Georgia, serif" font-size="6.5" fill="#3a2206" letter-spacing="2">GIN BAR</text>
+  <text x="630" y="611" text-anchor="middle" font-family="Georgia, serif" font-size="6.5" fill="#3a2206" letter-spacing="2">DISTILLERY</text>
+  <text x="630" y="625" text-anchor="middle" font-family="Georgia, serif" font-size="6" fill="#6a4a18" letter-spacing="1.5">FERRARA</text>
+  <line x1="610" y1="631" x2="650" y2="631" stroke="rgba(80,50,10,0.3)" stroke-width="0.5"/>
+  <text x="630" y="644" text-anchor="middle" font-family="Georgia, serif" font-size="6" fill="#8a6030" letter-spacing="1">LONDON DRY GIN</text>
+  <text x="630" y="657" text-anchor="middle" font-family="Georgia, serif" font-size="5.5" fill="#8a6030" letter-spacing="0.5">N°__ / 050 · 40% vol · 70cl</text>
+  <!-- Piccolo logo/stemma centrato -->
+  <ellipse cx="630" cy="576" rx="10" ry="10" fill="none" stroke="rgba(80,50,10,0.3)" stroke-width="0.5"/>
+  <text x="630" y="579" text-anchor="middle" font-family="Georgia, serif" font-size="8" fill="#3a2206">✦</text>
+
+  <!-- ─ COLLO ─ -->
+  <path d="M618,468 L618,390 L642,390 L642,468 Z" fill="url(#neck-grad)"/>
+  <rect x="614" y="385" width="32" height="8" rx="2" fill="#0a1a0c" stroke="#1a3d20" stroke-width="0.8"/>
+
+  <!-- Riflesso sul collo -->
+  <rect x="621" y="395" width="4" height="70" rx="2" fill="rgba(255,255,255,0.07)"/>
+
+  <!-- Anelli decorativi sul collo -->
+  <rect x="614" y="415" width="32" height="3" rx="1" fill="rgba(255,255,255,0.06)"/>
+  <rect x="614" y="430" width="32" height="2" rx="1" fill="rgba(255,255,255,0.04)"/>
+  <rect x="614" y="450" width="32" height="3" rx="1" fill="rgba(255,255,255,0.05)"/>
+
+  <!-- Bocca bottiglia -->
+  <rect x="620" y="368" width="20" height="22" rx="3" fill="#0a1a0c" stroke="#1a3d20" stroke-width="1"/>
+  <ellipse cx="630" cy="368" rx="10" ry="4" fill="#060e08" stroke="#1a3d20" stroke-width="0.8"/>
+  <!-- Bordo bocca -->
+  <rect x="618" y="362" width="24" height="8" rx="2" fill="#0f200f" stroke="rgba(100,180,110,0.2)" stroke-width="0.8"/>
+
+  <!-- ─ TAPPO / CAPSULE ─ -->
+  <g id="cork">
+    <!-- Capsula metallica (foil) -->
+    <rect x="616" y="302" width="28" height="62" rx="4" fill="url(#cork-grad)"/>
+    <!-- Texture capsula -->
+    <rect x="616" y="302" width="28" height="62" rx="4" fill="none" stroke="rgba(180,140,40,0.4)" stroke-width="0.6"/>
+    <line x1="616" y1="318" x2="644" y2="318" stroke="rgba(180,140,40,0.3)" stroke-width="0.5"/>
+    <line x1="616" y1="330" x2="644" y2="330" stroke="rgba(180,140,40,0.25)" stroke-width="0.5"/>
+    <line x1="616" y1="342" x2="644" y2="342" stroke="rgba(180,140,40,0.2)" stroke-width="0.5"/>
+    <!-- LUX impresso sulla capsula -->
+    <text x="630" y="326" text-anchor="middle" font-family="'Clash Display', sans-serif"
+      font-size="8" letter-spacing="3" fill="rgba(255,220,100,0.5)">LUX</text>
+    <!-- Top della capsula -->
+    <ellipse cx="630" cy="302" rx="14" ry="5" fill="#c8a040"/>
+    <ellipse cx="630" cy="300" rx="12" ry="4" fill="#e8c060"/>
+    <!-- Riflesso -->
+    <ellipse cx="626" cy="298" rx="4" ry="2" fill="rgba(255,255,255,0.3)" transform="rotate(-10,626,298)"/>
+  </g>
+
+</g><!-- fine bottle-pivot -->
+
+<!-- ══════════════════════════════════
+     BICCHIERE COPA — base at (870, 755)
+══════════════════════════════════ -->
+<g id="glass-group" opacity="0" filter="url(#glass-shadow)">
+
+  <!-- Ombra base bicchiere -->
+  <ellipse cx="870" cy="758" rx="50" ry="10" fill="rgba(0,0,0,0.45)" filter="url(#soft-blur)"/>
+
+  <!-- BASE -->
+  <ellipse cx="870" cy="752" rx="48" ry="10" fill="rgba(255,255,255,0.04)" stroke="rgba(255,255,255,0.2)" stroke-width="1"/>
+  <ellipse cx="870" cy="750" rx="44" ry="8" fill="rgba(255,255,255,0.03)" stroke="rgba(255,255,255,0.1)" stroke-width="0.5"/>
+
+  <!-- STELO -->
+  <rect x="867" y="660" width="6" height="92" rx="3" fill="rgba(255,255,255,0.08)" stroke="rgba(255,255,255,0.18)" stroke-width="0.8"/>
+  <!-- Nodo stelo -->
+  <ellipse cx="870" cy="706" rx="9" ry="9" fill="rgba(255,255,255,0.06)" stroke="rgba(255,255,255,0.2)" stroke-width="1"/>
+
+  <!-- COPPA (balloon gin glass) -->
+  <!-- Forma esterna -->
+  <path id="glass-bowl-outer"
+    d="M 825,660
+       C 825,660 800,640 798,590
+       C 796,540 808,480 820,450
+       C 828,432 845,422 870,420
+       C 895,422 912,432 920,450
+       C 932,480 944,540 942,590
+       C 940,640 915,660 870,660 Z"
+    fill="url(#glass-grad)"
+    stroke="rgba(255,255,255,0.3)"
+    stroke-width="1.2"/>
+
+  <!-- Riflesso sx (striscia luminosa) -->
+  <path d="M 830,655 C 808,640 800,600 802,555 C 803,530 810,505 818,488"
+    fill="none" stroke="rgba(255,255,255,0.18)" stroke-width="5" stroke-linecap="round"/>
+  <!-- Riflesso piccolo -->
+  <path d="M 834,648 C 820,630 816,600 818,572"
+    fill="none" stroke="rgba(255,255,255,0.1)" stroke-width="2" stroke-linecap="round"/>
+  <!-- Riflesso dx sottile -->
+  <path d="M 906,654 C 922,635 930,600 928,562"
+    fill="none" stroke="rgba(255,255,255,0.08)" stroke-width="3" stroke-linecap="round"/>
+
+  <!-- LIQUIDO GIN dentro la coppa -->
+  <clipPath id="bowl-fill-clip">
+    <path d="M 826,659
+             C 826,659 801,639 799,589
+             C 797,539 809,479 821,449
+             C 829,431 846,421 870,421
+             C 894,423 911,431 919,449
+             C 931,479 943,539 941,589
+             C 939,639 914,659 870,659 Z"/>
+  </clipPath>
+  <!-- rect che si alza dal basso (animato) -->
+  <rect id="liquid-rect"
+    x="790" y="760" width="160" height="0"
+    fill="url(#liquid-grad)"
+    clip-path="url(#bowl-fill-clip)"/>
+  <!-- Superficie liquido (shimmer) -->
+  <rect id="liquid-surface"
+    x="790" y="760" width="160" height="4"
+    fill="url(#surface-grad)"
+    clip-path="url(#bowl-fill-clip)"
+    opacity="0"/>
+
+  <!-- Bollicine nel liquido (appaiono dopo la caduta) -->
+  <g id="bubbles" opacity="0">
+    <circle cx="848" cy="740" r="3" fill="none" stroke="rgba(100,200,110,0.5)" stroke-width="0.8"/>
+    <circle cx="870" cy="720" r="2" fill="none" stroke="rgba(100,200,110,0.4)" stroke-width="0.8"/>
+    <circle cx="892" cy="735" r="2.5" fill="none" stroke="rgba(100,200,110,0.45)" stroke-width="0.8"/>
+    <circle cx="858" cy="700" r="1.8" fill="none" stroke="rgba(100,200,110,0.35)" stroke-width="0.7"/>
+    <circle cx="882" cy="710" r="2.2" fill="none" stroke="rgba(100,200,110,0.4)" stroke-width="0.7"/>
+    <circle cx="862" cy="680" r="1.5" fill="none" stroke="rgba(100,200,110,0.3)" stroke-width="0.6"/>
+  </g>
+
+  <!-- Filo del bordo superiore coppa -->
+  <path d="M 820,450 Q 870,440 920,450"
+    fill="none" stroke="rgba(255,255,255,0.25)" stroke-width="1"/>
+
+</g><!-- fine glass-group -->
+
+<!-- ══════════════════════════════════
+     FILO DI VERSAMENTO
+══════════════════════════════════ -->
+<g id="pour-group" opacity="0">
+  <!-- stream principale -->
+  <path id="pour-path"
+    d="M 912,390 C 912,420 905,455 900,475 C 896,490 888,505 882,520 C 876,535 872,550 870,565"
+    fill="none"
+    stroke="url(#pour-grad)"
+    stroke-width="6"
+    stroke-linecap="round"
+    stroke-dasharray="300"
+    stroke-dashoffset="300"/>
+  <!-- stream secondario (più sottile, sfasato) -->
+  <path id="pour-path-2"
+    d="M 916,392 C 916,425 908,458 903,478 C 899,492 890,508 884,522 C 878,536 874,551 872,566"
+    fill="none"
+    stroke="rgba(61,128,64,0.3)"
+    stroke-width="2.5"
+    stroke-linecap="round"
+    stroke-dasharray="300"
+    stroke-dashoffset="300"/>
+  <!-- Gocce che cadono -->
+  <circle id="drop1" cx="870" cy="570" r="4" fill="rgba(61,128,64,0.7)" opacity="0"/>
+  <circle id="drop2" cx="875" cy="585" r="3" fill="rgba(61,128,64,0.5)" opacity="0"/>
+  <circle id="drop3" cx="865" cy="578" r="2.5" fill="rgba(61,128,64,0.4)" opacity="0"/>
+</g>
+
+<!-- ══════════════════════════════════
+     BOTANICHE GALLEGGIANTI (post-versamento)
+══════════════════════════════════ -->
+<g id="botaniche-group" opacity="0">
+  <!-- foglia sx -->
+  <path id="leaf1"
+    d="M 828,620 C 820,610 815,595 822,585 C 829,575 840,578 838,590 C 836,602 830,616 828,620Z"
+    fill="#1a3d1e" stroke="#3d8040" stroke-width="1"/>
+  <!-- foglia dx -->
+  <path id="leaf2"
+    d="M 912,628 C 920,618 924,603 917,593 C 910,583 899,587 902,598 C 905,610 910,624 912,628Z"
+    fill="#1a3d1e" stroke="#3d8040" stroke-width="1"/>
+  <!-- bacca ginepro 1 -->
+  <circle id="berry1" cx="836" cy="595" r="5" fill="#1a3d1e" stroke="#5aab5e" stroke-width="1.2"/>
+  <circle cx="836" cy="595" r="2.8" fill="#3d8040" id="berry1-inner"/>
+  <circle cx="834" cy="593" r="1" fill="rgba(255,255,255,0.4)" id="berry1-shine"/>
+  <!-- bacca ginepro 2 -->
+  <circle id="berry2" cx="904" cy="603" r="4.5" fill="#1a3d1e" stroke="#5aab5e" stroke-width="1"/>
+  <circle cx="904" cy="603" r="2.5" fill="#3d8040"/>
+  <!-- fetta limone -->
+  <g id="lemon-slice" transform="translate(870, 480)">
+    <circle cx="0" cy="0" r="18" fill="#14180a" stroke="rgba(150,150,30,0.6)" stroke-width="1"/>
+    <circle cx="0" cy="0" r="13" fill="none" stroke="rgba(120,120,25,0.4)" stroke-width="0.6"/>
+    <line x1="0" y1="-13" x2="0" y2="13" stroke="rgba(120,120,25,0.35)" stroke-width="0.5"/>
+    <line x1="-13" y1="0" x2="13" y2="0" stroke="rgba(120,120,25,0.35)" stroke-width="0.5"/>
+    <line x1="-9" y1="-9" x2="9" y2="9" stroke="rgba(120,120,25,0.25)" stroke-width="0.5"/>
+    <line x1="9" y1="-9" x2="-9" y2="9" stroke="rgba(120,120,25,0.25)" stroke-width="0.5"/>
+  </g>
+</g>
+
+<!-- Glow green sotto il bicchiere (appare dopo versamento) -->
+<ellipse id="glass-glow" cx="870" cy="760" rx="90" ry="20"
+  fill="rgba(61,128,64,0.15)" filter="url(#soft-blur)" opacity="0"/>
+
+<!-- ── CTA finale ── -->
+<g id="cta-group" opacity="0">
+  <rect x="212" y="750" width="220" height="48" rx="24"
+    fill="#3d8040"/>
+  <text x="322" y="779" text-anchor="middle"
+    font-family="'Clash Display', sans-serif"
+    font-size="12" font-weight="600" letter-spacing="3"
+    fill="#071a12">PRENOTA →</text>
+</g>
+
+</svg>
+
+<script>
+(async () => {
+  const { gsap } = await import('gsap');
+
+  // Elementi
+  const bgGlow      = document.getElementById('bg-glow-el');
+  const floorLine   = document.getElementById('floor-line');
+  const titleGroup  = document.getElementById('title-group');
+  const titleLine   = document.getElementById('title-line');
+  const tagline     = document.getElementById('tagline');
+  const bottlePivot = document.getElementById('bottle-pivot');
+  const cork        = document.getElementById('cork');
+  const glassGroup  = document.getElementById('glass-group');
+  const pourGroup   = document.getElementById('pour-group');
+  const pourPath    = document.getElementById('pour-path');
+  const pourPath2   = document.getElementById('pour-path-2');
+  const liquidRect  = document.getElementById('liquid-rect');
+  const liquidSurf  = document.getElementById('liquid-surface');
+  const bubbles     = document.getElementById('bubbles');
+  const botaniche   = document.getElementById('botaniche-group');
+  const glassGlow   = document.getElementById('glass-glow');
+  const ctaGroup    = document.getElementById('cta-group');
+  const lemonSlice  = document.getElementById('lemon-slice');
+
+  const tl = gsap.timeline({ defaults: { ease: 'power3.out' } });
+
+  // ── 1. Background glow ──
+  tl.to(bgGlow, { opacity: 1, duration: 2 }, 0)
+    .to(floorLine, { attr: { stroke: 'rgba(61,128,64,0.2)' }, duration: 1.5 }, 0.5)
+
+  // ── 2. Titolo LUX ──
+    .to(titleGroup, { opacity: 1, duration: 0.01 }, 0.6)
+    .from('#lux-text',    { x: -60, opacity: 0, duration: 1.1, ease: 'expo.out' }, 0.6)
+    .from('#degree-text', { y: -20, opacity: 0, duration: 0.8 }, 0.9)
+    .from('#sub-text',    { opacity: 0, duration: 0.8 }, 1.2)
+    .to(titleLine, { attr: { x2: 560 }, duration: 0.8, ease: 'power2.out' }, 1.4)
+
+  // ── 3. Bottiglia entra dall'alto ──
+    .from(bottlePivot, { y: -120, opacity: 0, duration: 1.2, ease: 'expo.out' }, 1.8)
+
+  // ── 4. Bicchiere entra da destra ──
+    .to(glassGroup, { opacity: 1, duration: 0.01 }, 2.4)
+    .from(glassGroup, { x: 80, opacity: 0, duration: 1.1, ease: 'expo.out' }, 2.4)
+
+  // ── 5. Pausa drammatica ──
+  // (gap naturale nel timeline)
+
+  // ── 6. Cork pop! ──
+    .to(cork, {
+      y: -90,
+      rotation: 25,
+      opacity: 0,
+      duration: 0.45,
+      ease: 'back.in(2)',
+      transformOrigin: 'center center'
+    }, 3.8)
+
+  // ── 7. Bottiglia si inclina per versare (+60deg) ──
+    .to(bottlePivot, {
+      rotation: 60,
+      duration: 1.4,
+      ease: 'power2.inOut'
+    }, 4.1)
+
+  // ── 8. Stream di versamento ──
+    .to(pourGroup, { opacity: 1, duration: 0.3 }, 5.0)
+    .to(pourPath,  { attr: { 'stroke-dashoffset': 0 }, duration: 1.2, ease: 'none' }, 5.0)
+    .to(pourPath2, { attr: { 'stroke-dashoffset': 0 }, duration: 1.4, ease: 'none' }, 5.1)
+
+  // ── 9. Liquido riempie il bicchiere ──
+    .to(liquidRect, {
+      y: '-=220',
+      height: 220,
+      duration: 2.2,
+      ease: 'power1.inOut'
+    }, 5.2)
+    .to(liquidSurf, { opacity: 1, y: '-=220', duration: 2.2, ease: 'power1.inOut' }, 5.2)
+
+  // ── 10. Glow bicchiere ──
+    .to(glassGlow, { opacity: 1, duration: 1 }, 6.0)
+
+  // ── 11. Pour si ferma ──
+    .to(pourGroup, { opacity: 0, duration: 0.6, ease: 'power2.in' }, 7.2)
+    .to(bottlePivot, { rotation: 0, duration: 1.0, ease: 'elastic.out(1, 0.75)' }, 7.4)
+
+  // ── 12. Bollicine ──
+    .to(bubbles, { opacity: 1, duration: 0.5 }, 7.5)
+    .to('#bubbles circle', {
+      y: -40,
+      opacity: 0,
+      duration: 2,
+      stagger: 0.2,
+      ease: 'power1.out',
+      repeat: -1,
+      repeatDelay: 0.5
+    }, 8.0)
+
+  // ── 13. Botaniche compaiono ──
+    .to(botaniche, { opacity: 1, duration: 0.8 }, 7.8)
+    .from('#leaf1',  { x: -20, y: 20, opacity: 0, duration: 0.7 }, 7.8)
+    .from('#leaf2',  { x: 20,  y: 20, opacity: 0, duration: 0.7 }, 8.0)
+    .from('#berry1', { scale: 0, opacity: 0, duration: 0.5, transformOrigin: 'center' }, 8.2)
+    .from('#berry2', { scale: 0, opacity: 0, duration: 0.5, transformOrigin: 'center' }, 8.4)
+    .from(lemonSlice,{ scale: 0, rotation: -30, opacity: 0, duration: 0.6,
+                       transformOrigin: '870px 480px' }, 8.6)
+
+  // ── 14. Tagline e CTA ──
+    .to(tagline,   { attr: { fill: 'rgba(255,255,255,0.3)' }, duration: 1 }, 9.0)
+    .to(ctaGroup,  { opacity: 1, duration: 0.8 }, 9.5);
+
+  // CTA click → pagina prenota
+  document.getElementById('cta-group')?.addEventListener('click', () => {
+    window.location.href = '/esperienza';
+  });
+  document.getElementById('cta-group')?.style.setProperty('cursor', 'pointer');
+
+})();
+</script>
+</AnimationLayout>

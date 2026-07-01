@@ -1,0 +1,235 @@
+---
+import BaseLayout from "@/layouts/BaseLayout.astro";
+import { getCollection } from "astro:content";
+import { site } from "@/data/site";
+
+const gins = await getCollection("gin");
+const sorted = gins.sort((a, b) => (a.data.order ?? 99) - (b.data.order ?? 99));
+---
+
+<BaseLayout
+  title="Catalogo Gin — LUX Gin Bar & Distillery"
+  description="Tutti i gin artigianali LUX: London Dry e Distilled Gin prodotti in piccoli batch a Ferrara."
+>
+  <section class="page-hero shell">
+    <div class="page-hero-inner reveal">
+      <span class="label">Microdistilleria · Ferrara</span>
+      <h1>I nostri<br /><span class="dim">Gin</span></h1>
+      <p class="sub">
+        Ogni bottiglia è un batch numerato. Massimo 50 esemplari.<br />
+        London Dry e Distilled Gin, tutti prodotti a Ferrara.
+      </p>
+    </div>
+  </section>
+
+  <section class="gin-grid shell">
+    {sorted.map((gin) => (
+      <article class="gin-card reveal">
+        <div class="gin-img">
+          {gin.data.image && (
+            <img
+              src={gin.data.image}
+              alt={gin.data.name}
+              loading="lazy"
+              width="400"
+              height="600"
+            />
+          )}
+          <div class="gin-badge">{gin.data.type ?? "London Dry"}</div>
+        </div>
+        <div class="gin-info">
+          <span class="gin-num label">N° {String(gin.data.order ?? 1).padStart(2, "0")} / 050</span>
+          <h2 class="gin-name">{gin.data.name}</h2>
+          {gin.data.botaniche && (
+            <p class="gin-botaniche">{gin.data.botaniche.join(" · ")}</p>
+          )}
+          {gin.data.description && (
+            <p class="gin-desc">{gin.data.description}</p>
+          )}
+          <div class="gin-actions">
+            {gin.data.price && (
+              <span class="gin-price">€{gin.data.price}</span>
+            )}
+            <a
+              class="btn-wa"
+              href={`${site.social.whatsapp}?text=Ciao, vorrei acquistare il ${gin.data.name}`}
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              Acquista via WhatsApp →
+            </a>
+          </div>
+        </div>
+      </article>
+    ))}
+  </section>
+
+  <section class="gin-cta shell">
+    <div class="gin-cta-inner reveal">
+      <h2>Non trovi quello che cerchi?</h2>
+      <p>Crea il tuo gin personalizzato con le botaniche che preferisci.</p>
+      <a class="btn-green" href="/esperienza">Prenota l'esperienza →</a>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .page-hero {
+    padding-top: clamp(140px, 18vh, 200px);
+    padding-bottom: clamp(60px, 8vw, 100px);
+    border-bottom: 1px solid var(--line);
+  }
+  .page-hero-inner { max-width: 700px; }
+  .page-hero-inner .label { display: block; margin-bottom: 20px; }
+  h1 {
+    font-size: var(--fs-h2);
+    text-transform: uppercase;
+    margin-bottom: 24px;
+  }
+  .dim {
+    color: transparent;
+    -webkit-text-stroke: 1.5px rgba(255,255,255,0.35);
+  }
+  .sub {
+    font-size: clamp(15px, 1.4vw, 18px);
+    color: var(--muted);
+    line-height: 1.6;
+  }
+
+  /* Grid */
+  .gin-grid {
+    padding-block: var(--section-y);
+    display: flex;
+    flex-direction: column;
+    gap: 80px;
+  }
+  .gin-card {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: clamp(32px, 5vw, 80px);
+    align-items: center;
+  }
+  .gin-card:nth-child(even) .gin-img { order: 2; }
+  .gin-card:nth-child(even) .gin-info { order: 1; }
+
+  .gin-img {
+    position: relative;
+    aspect-ratio: 2/3;
+    background: var(--bg-2);
+    overflow: hidden;
+    border-radius: var(--radius);
+  }
+  .gin-img img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    filter: grayscale(0.2);
+    transition: transform 0.8s var(--ease), filter 0.5s;
+  }
+  .gin-card:hover .gin-img img {
+    transform: scale(1.04);
+    filter: grayscale(0);
+  }
+  .gin-badge {
+    position: absolute;
+    top: 16px;
+    left: 16px;
+    font-size: 9px;
+    font-weight: 700;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    background: var(--green);
+    color: #04130d;
+    padding: 5px 10px;
+    border-radius: 2px;
+  }
+
+  .gin-info { display: flex; flex-direction: column; gap: 16px; }
+  .gin-num { color: var(--green); }
+  .gin-name {
+    font-size: var(--fs-h3);
+    text-transform: uppercase;
+    line-height: 1;
+  }
+  .gin-botaniche {
+    font-size: 12px;
+    letter-spacing: 0.08em;
+    color: var(--muted);
+    text-transform: uppercase;
+  }
+  .gin-desc {
+    font-size: clamp(15px, 1.3vw, 17px);
+    color: var(--faint);
+    line-height: 1.7;
+  }
+  .gin-actions {
+    display: flex;
+    align-items: center;
+    gap: 24px;
+    margin-top: 8px;
+    flex-wrap: wrap;
+  }
+  .gin-price {
+    font-family: var(--font-display);
+    font-size: 28px;
+    font-weight: 600;
+    letter-spacing: -0.03em;
+  }
+  .btn-wa {
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    border-bottom: 1px solid var(--green);
+    padding-bottom: 3px;
+    color: var(--green);
+    transition: opacity 0.3s;
+  }
+  .btn-wa:hover { opacity: 0.7; }
+
+  /* CTA finale */
+  .gin-cta {
+    padding-block: var(--section-y);
+    border-top: 1px solid var(--line);
+  }
+  .gin-cta-inner {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    max-width: 560px;
+  }
+  .gin-cta-inner h2 {
+    font-size: var(--fs-h3);
+    text-transform: uppercase;
+  }
+  .gin-cta-inner p { color: var(--muted); font-size: 17px; }
+  .btn-green {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    padding: 15px 28px;
+    border-radius: 9999px;
+    font-size: 12px;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    font-weight: 700;
+    background: var(--green);
+    color: #071a12;
+    width: fit-content;
+    transition: 0.35s var(--ease);
+    margin-top: 8px;
+  }
+  .btn-green:hover {
+    background: var(--green-bright);
+    transform: translateY(-2px);
+  }
+
+  @media (max-width: 700px) {
+    .gin-card {
+      grid-template-columns: 1fr;
+    }
+    .gin-card:nth-child(even) .gin-img { order: 0; }
+    .gin-card:nth-child(even) .gin-info { order: 0; }
+    .gin-img { aspect-ratio: 3/2; }
+  }
+</style>
